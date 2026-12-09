@@ -1,9 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, BarChart3, BrainCircuit, CalendarDays, CheckCircle2, ChevronRight, CloudSun, Database, Leaf, MapPin, Satellite, ShieldCheck, Sparkles, Sprout, TrendingUp } from 'lucide-react';
-import { SUPPORTED_VIDARBHA_DISTRICTS } from '../constants/districts';
-
-const districts = SUPPORTED_VIDARBHA_DISTRICTS;
+import { ArrowRight, BarChart3, BrainCircuit, CalendarDays, CheckCircle2, ChevronRight, CloudSun, MapPin, Satellite, ShieldCheck, Sparkles, TrendingUp } from 'lucide-react';
 
 export default function LandingPage() {
   const navigate = useNavigate();
@@ -23,14 +20,14 @@ export default function LandingPage() {
               AgriPredict-AI is a Post-Monsoon Pre-Harvest Cotton Yield Estimation and Decision Support System for Six Vidarbha Districts, utilizing realized Kharif weather through October 31 and SHAP explainability.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <button
-                onClick={() => navigate('/cotton')}
+              <button 
+                onClick={() => navigate('/cotton')} 
                 className="group inline-flex items-center gap-2 rounded-xl bg-white text-[#087A50] hover:bg-emerald-50 dark:!bg-emerald-600 dark:hover:!bg-emerald-500 dark:active:!bg-emerald-700 dark:!text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 px-5 py-3 text-sm font-extrabold shadow-md dark:shadow-lg dark:shadow-emerald-950/40 transition"
               >
                 Predict Cotton Yield <ArrowRight className="h-4 w-4 text-inherit shrink-0 transition-transform group-hover:translate-x-0.5" />
               </button>
-              <button
-                onClick={() => navigate('/dashboard')}
+              <button 
+                onClick={() => navigate('/dashboard')} 
                 className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 hover:bg-white/20 dark:border-slate-700 dark:bg-white/5 dark:hover:bg-white/10 px-5 py-3 text-sm font-bold text-white transition"
               >
                 Open Dashboard <BarChart3 className="h-4 w-4" />
@@ -89,44 +86,11 @@ export default function LandingPage() {
           <Metric label="Prediction unit" value="kg / ha" icon={TrendingUp} />
         </div>
       </section>
-
-      <section className="grid gap-6 lg:grid-cols-[1.05fr_.95fr]">
-        <div className="agri-card p-6 sm:p-8">
-          <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#087A50] dark:text-emerald-400">Study area</p>
-          <h2 className="mt-1 text-2xl font-black text-[#183C2C] dark:text-white">Vidarbha, Maharashtra</h2>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {districts.map(d => (
-              <span key={d} className="rounded-full bg-[#EAF2EC] border border-[#DCE8DF] dark:border-slate-800 dark:bg-slate-800 px-3 py-1.5 text-xs font-bold text-[#183C2C] dark:text-slate-300">
-                {d}
-              </span>
-            ))}
-          </div>
-          <div className="mt-6 grid grid-cols-2 gap-3">
-            <SmallStat icon={Database} value="194" label="district-year observations" />
-            <SmallStat icon={Leaf} value="Cotton" label="primary crop" />
-          </div>
-        </div>
-        <div className="rounded-[24px] bg-gradient-to-br from-[#087A50] to-[#05442d] dark:bg-emerald-900 p-6 sm:p-8 text-white shadow-xl shadow-[#087A50]/10 dark:shadow-none">
-          <div className="h-11 w-11 rounded-2xl bg-white/15 dark:bg-emerald-400/15 flex items-center justify-center">
-            <Sprout className="h-5 w-5 text-emerald-200 dark:text-emerald-300" />
-          </div>
-          <h2 className="mt-5 text-2xl font-black">From data to a decision</h2>
-          <p className="mt-3 text-sm leading-6 text-emerald-100/85">
-            Explore the model, inspect historical trends, run a district prediction, and understand which features contributed to the estimate.
-          </p>
-          <button
-            onClick={() => navigate('/how-it-works')}
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-extrabold text-[#087A50] hover:bg-emerald-50 dark:text-emerald-950 transition"
-          >
-            See the pipeline <ArrowRight className="h-4 w-4" />
-          </button>
-        </div>
-      </section>
     </div>
   );
 }
 
-function Feature({ icon: Icon, title, text }) {
+function Feature({ icon: Icon, title, text }) { 
   return (
     <div className="agri-card agri-card-hover p-5">
       <div className="h-10 w-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-[#087A50] dark:text-emerald-400 flex items-center justify-center">
@@ -135,25 +99,15 @@ function Feature({ icon: Icon, title, text }) {
       <h3 className="mt-4 text-sm font-extrabold text-[#183C2C] dark:text-white">{title}</h3>
       <p className="mt-2 text-xs leading-5 text-[#607568] dark:text-slate-400">{text}</p>
     </div>
-  );
+  ); 
 }
 
-function Metric({ label, value, icon: Icon }) {
+function Metric({ label, value, icon: Icon }) { 
   return (
     <div className="rounded-2xl border border-[#DCE8DF] bg-[#F4F8F5] dark:border-slate-800 dark:bg-slate-900/60 p-4">
       <Icon className="h-4 w-4 text-[#087A50] dark:text-emerald-400" />
       <div className="mt-4 text-lg font-black text-[#183C2C] dark:text-white">{value}</div>
       <div className="mt-1 text-[11px] font-semibold text-[#607568] dark:text-slate-400">{label}</div>
     </div>
-  );
-}
-
-function SmallStat({ icon: Icon, value, label }) {
-  return (
-    <div className="rounded-2xl border border-[#DCE8DF] bg-[#F4F8F5] dark:border-slate-800 dark:bg-slate-900/60 p-4">
-      <Icon className="h-4 w-4 text-[#087A50] dark:text-emerald-400" />
-      <div className="mt-2 text-lg font-black text-[#183C2C] dark:text-white">{value}</div>
-      <div className="text-[11px] text-[#607568] dark:text-slate-400">{label}</div>
-    </div>
-  );
+  ); 
 }

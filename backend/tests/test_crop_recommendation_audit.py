@@ -18,7 +18,7 @@ def client():
 
 def test_crop_recommendation_valid_inputs(client):
     payload = {
-        "district": "Pune",
+        "district": "Akola",
         "season": "Kharif",
         "temperature": 27.0,
         "rainfall": 650.0,
@@ -34,7 +34,7 @@ def test_crop_recommendation_valid_inputs(client):
     assert res.status_code == 200
     data = res.json()
     assert data["status"] == "success"
-    assert data["district"] == "Pune"
+    assert data["district"] == "Akola"
     assert len(data["recommendations"]) == 1
     for r in data["recommendations"]:
         assert r["crop"] == "Cotton"
@@ -47,9 +47,9 @@ def test_crop_recommendation_valid_inputs(client):
         assert r["factor_scores"]["rainfall"] >= 60
 
 def test_crop_recommendation_district_alias_and_casing(client):
-    # Test lowercase and alias
+    # Test lowercase casing normalization on approved district; unapproved district aliases must fail 422
     payload = {
-        "district": "aurangabad",  # alias for Chhatrapati Sambhajinagar
+        "district": "amravati",
         "season": "kharif",        # lower case
         "temperature": 28.0,
         "rainfall": 720.0,
@@ -64,7 +64,7 @@ def test_crop_recommendation_district_alias_and_casing(client):
     res = client.post("/api/crop/recommend", json=payload)
     assert res.status_code == 200
     data = res.json()
-    assert data["district"] == "Chhatrapati Sambhajinagar"
+    assert data["district"] == "Amravati"
     assert data["season"] == "Kharif"
 
 def test_crop_recommendation_invalid_district_rejects_422(client):
@@ -131,7 +131,7 @@ def test_crop_recommendation_rainfed_cotton_deficit(client):
 def test_crop_recommendation_soil_ph_advisories(client):
     # Acidic soil test
     res_acidic = client.post("/api/crop/recommend", json={
-        "district": "Pune", "season": "Kharif", "temperature": 27.0, "rainfall": 650.0,
+        "district": "Nagpur", "season": "Kharif", "temperature": 27.0, "rainfall": 650.0,
         "humidity": 68.0, "soil_ph": 5.2, "nitrogen": 85.0, "phosphorus": 45.0,
         "potassium": 60.0, "soil_moisture": 62.0, "irrigation": True
     })
@@ -141,7 +141,7 @@ def test_crop_recommendation_soil_ph_advisories(client):
 
     # Alkaline soil test
     res_alkaline = client.post("/api/crop/recommend", json={
-        "district": "Pune", "season": "Kharif", "temperature": 27.0, "rainfall": 650.0,
+        "district": "Akola", "season": "Kharif", "temperature": 27.0, "rainfall": 650.0,
         "humidity": 68.0, "soil_ph": 8.4, "nitrogen": 85.0, "phosphorus": 45.0,
         "potassium": 60.0, "soil_moisture": 62.0, "irrigation": True
     })
@@ -151,7 +151,7 @@ def test_crop_recommendation_soil_ph_advisories(client):
 
 def test_yield_prediction_deterministic_trend(client):
     payload = {
-        "district": "Pune",
+        "district": "Wardha",
         "crop": "Cotton",
         "target_year": 2026,
         "season": "Kharif",

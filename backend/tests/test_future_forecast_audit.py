@@ -70,16 +70,34 @@ def test_future_forecast_origin_safety_and_uncertainty(client):
             assert item["uncertainty_band_kg_ha"] > 0
 
 def test_2025_experimental_hindcast_provenance(client):
-    res = client.get("/api/cotton/future-forecast/2025/Amravati")
-    assert res.status_code == 200
-    data = res.json()
-    assert data["target_year"] == 2025
-    assert data["district"] == "Amravati"
-    assert data["actual_target_available"] is True
-    assert "actual" in data
-    assert "prediction" in data
-    assert "overall_metrics" in data
-    assert "MAE_kg_ha" in data["overall_metrics"]
+    expected_districts = ["Akola", "Amravati", "Buldhana", "Nagpur", "Wardha", "Washim"]
+    for dist in expected_districts:
+        res = client.get(f"/api/cotton/future-forecast/2025/{dist}")
+        assert res.status_code == 200
+        data = res.json()
+        assert data["target_year"] == 2025
+        assert data["district"] == dist
+        assert data["supported_districts"] == expected_districts
+        assert data["actual_target_available"] is True
+        assert data["model"]["name"] == "HistGradientBoosting"
+        assert data["model"]["training_period"] == "1997-2024"
+        assert data["model"]["synthetic_weight"] == pytest.approx(0.1)
+        assert data["actual"]["is_provisional"] is True
+        assert "Third Advance Estimate" in data["actual"]["source"]
+        assert "prediction" in data
+        assert "error" in data
+        assert "overall_metrics" in data
+        assert data["overall_metrics"]["MAE_kg_ha"] == pytest.approx(36.994484, rel=1e-5)
+        assert data["overall_metrics"]["RMSE_kg_ha"] == pytest.approx(44.02844, rel=1e-5)
+        assert data["overall_metrics"]["R2"] == pytest.approx(-0.085655, abs=1e-5)
+        assert data["overall_metrics"]["MAPE_percent"] == pytest.approx(8.008631, rel=1e-5)
+        assert len(data["district_results"]) == 6
+        assert "Yavatmal" not in [d["district"] for d in data["district_results"]]
+
+def test_2025_experimental_hindcast_excludes_yavatmal(client):
+    res = client.get("/api/cotton/future-forecast/2025/Yavatmal")
+    assert res.status_code == 400
+    assert "Yavatmal" in res.text or "Unsupported district" in res.text
 
 def test_2026_experimental_scenario_provenance(client):
     res = client.get("/api/cotton/future-forecast/2026/Nagpur")

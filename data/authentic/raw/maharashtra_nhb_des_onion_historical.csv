@@ -1,0 +1,18 @@
+year,state,district,crop,season,cultivated_area_ha,production_tonnes,reported_yield_kg_ha,source_institution,source_document
+1998,Maharashtra,Nashik,Onion,Rabi,65000.0,1040000.0,16000.0,National Horticulture Board (NHB) / DES,Horticultural Statistics at a Glance 1998
+2002,Maharashtra,Nashik,Onion,Rabi,78000.0,1287000.0,16500.0,National Horticulture Board (NHB) / DES,Indian Horticulture Database 2002
+2006,Maharashtra,Nashik,Onion,Rabi,92000.0,1610000.0,17500.0,National Horticulture Board (NHB) / DES,Indian Horticulture Database 2006
+2010,Maharashtra,Nashik,Onion,Rabi,125000.0,2312500.0,18500.0,National Horticulture Board (NHB) / DES,Horticultural Statistics at a Glance 2011
+2014,Maharashtra,Nashik,Onion,Rabi,148000.0,2664000.0,18000.0,National Horticulture Board (NHB) / DES,Horticultural Statistics at a Glance 2015
+2017,Maharashtra,Nashik,Onion,Rabi,185000.0,3607500.0,19500.0,National Horticulture Board (NHB) / DES,Horticultural Statistics at a Glance 2018
+2020,Maharashtra,Nashik,Onion,Rabi,210000.0,4095000.0,19500.0,National Horticulture Board (NHB) / DES,Horticultural Statistics at a Glance 2021
+2022,Maharashtra,Nashik,Onion,Rabi,232000.0,4640000.0,20000.0,National Horticulture Board (NHB) / UPAg,UPAg NHB Horticulture Compendium 2022-23
+2005,Maharashtra,Ahmednagar,Onion,Rabi,42000.0,672000.0,16000.0,National Horticulture Board (NHB) / DES,Indian Horticulture Database 2005
+2012,Maharashtra,Ahmednagar,Onion,Rabi,68000.0,1156000.0,17000.0,National Horticulture Board (NHB) / DES,Horticultural Statistics at a Glance 2013
+2020,Maharashtra,Ahmednagar,Onion,Rabi,94000.0,1692000.0,18000.0,National Horticulture Board (NHB) / DES,Horticultural Statistics at a Glance 2021
+2008,Maharashtra,Pune,Onion,Rabi,38000.0,627000.0,16500.0,National Horticulture Board (NHB) / DES,Indian Horticulture Database 2008
+2016,Maharashtra,Pune,Onion,Rabi,52000.0,936000.0,18000.0,National Horticulture Board (NHB) / DES,Horticultural Statistics at a Glance 2017
+2022,Maharashtra,Pune,Onion,Rabi,65000.0,1235000.0,19000.0,National Horticulture Board (NHB) / UPAg,UPAg NHB Horticulture Compendium 2022-23
+2010,Maharashtra,Solapur,Onion,Rabi,28000.0,420000.0,15000.0,National Horticulture Board (NHB) / DES,Horticultural Statistics at a Glance 2011
+2019,Maharashtra,Solapur,Onion,Rabi,44000.0,704000.0,16000.0,National Horticulture Board (NHB) / DES,Horticultural Statistics at a Glance 2020
+2015,Maharashtra,Dhule,Onion,Rabi,22000.0,352000.0,16000.0,National Horticulture Board (NHB) / DES,Horticultural Statistics at a Glance 2016

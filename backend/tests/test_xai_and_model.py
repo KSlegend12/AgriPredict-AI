@@ -164,7 +164,7 @@ def test_xai_failure_does_not_break_prediction(monkeypatch):
     df = pd.read_csv(DATA_PATH)
     sample_row = df[FEATURE_COLS].iloc[0].to_dict()
 
-    result = cotton_predictor.predict(sample_row)
+    result = cotton_predictor.predict(sample_row, model_version="production")
 
     assert result["status"] == "success"
     assert result["predicted_yield_kg_ha"] > 0

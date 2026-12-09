@@ -174,8 +174,13 @@ class CottonInputBuilder:
             return value.item()
         return value
 
-    def build(self, district: str, year: int, model_version: str = "production") -> dict[str, Any]:
-        norm_version = str(model_version or "production").lower().strip()
+    def build(self, district: str, year: int, model_version: str = "candidate_six_district_thermal") -> dict[str, Any]:
+        if district not in VALID_DISTRICTS:
+            raise ValueError(
+                f"District '{district}' is not a supported Vidarbha district. "
+                f"Supported districts: {', '.join(VALID_DISTRICTS)}."
+            )
+        norm_version = str(model_version or "candidate_six_district_thermal").lower().strip()
         is_delta_model = norm_version in [
             "candidate_delta_rolling",
             "delta_rolling",

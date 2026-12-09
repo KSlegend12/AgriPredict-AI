@@ -204,11 +204,11 @@ class TestCottonUncertaintyAndCoverageBounds:
 
 
 class TestDistrictBoundaryClarification:
-    """Verifies that Yavatmal (7th district) has agricultural advisory intelligence,
-    while cotton 6-district model boundaries are properly respected."""
+    """Verifies that Yavatmal and non-Vidarbha districts are strictly excluded across
+    both /api/crop/recommend and /api/cotton/predict (6 approved districts only)."""
 
     def test_yavatmal_in_crop_recommendation(self):
-        """Crop recommendation supports Yavatmal using Vidarbha regional benchmarks."""
+        """Crop recommendation strictly rejects Yavatmal under final 6-district scope (HTTP 422)."""
         payload = {
             "district": "Yavatmal",
             "season": "Kharif",
@@ -218,10 +218,8 @@ class TestDistrictBoundaryClarification:
             "irrigation": True
         }
         response = client.post("/api/crop/recommend", json=payload)
-        assert response.status_code == 200
-        data = response.json()
-        assert data["status"] == "success"
-        assert len(data["recommendations"]) > 0
+        assert response.status_code == 422
+        assert "Yavatmal" in str(response.json()) or "Akola" in str(response.json())
 
     def test_cotton_prediction_district_validation(self):
         """Cotton research model specifically validates against 6 historical Vidarbha panel districts."""

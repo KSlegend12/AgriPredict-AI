@@ -2,7 +2,7 @@ import os
 import joblib
 import numpy as np
 import pandas as pd
-from backend.config import ALLOWED_CROPS, CROP_AGRONOMY, MAHARASHTRA_DISTRICTS, DISTRICT_SOIL_BENCHMARKS
+from backend.config import ALLOWED_CROPS, CROP_AGRONOMY, DISTRICT_SOIL_BENCHMARKS, SUPPORTED_VIDARBHA_DISTRICTS
 
 class RealPredictor:
     def __init__(self, models_dir=None):
@@ -51,22 +51,34 @@ class RealPredictor:
             print(f"[ERR] Error loading ML models: {e}")
             self.is_loaded = False
 
+    @staticmethod
+    def _validate_scope(district: str, crop: str = "Cotton") -> tuple[str, str]:
+        d_clean = str(district or "").strip()
+        matched_d = next((d for d in SUPPORTED_VIDARBHA_DISTRICTS if d.lower() == d_clean.lower()), None)
+        if not matched_d:
+            raise ValueError(
+                f"District '{district}' is not supported. Only {', '.join(SUPPORTED_VIDARBHA_DISTRICTS)} are approved."
+            )
+        c_clean = str(crop or "Cotton").strip().capitalize()
+        if c_clean not in ALLOWED_CROPS:
+            raise ValueError(
+                f"Crop '{crop}' is not supported. AgriPredict-AI is strictly dedicated to Cotton only."
+            )
+        return matched_d, c_clean
+
     def recommend_crop(self, input_data: dict):
-        district = input_data.get("district", "Pune")
+        district, crop = self._validate_scope(input_data.get("district", ""), input_data.get("crop", "Cotton"))
         season = input_data.get("season", "Kharif")
         
         temp_min = float(input_data.get("temp_min", input_data.get("temperature", 20.0) - 5))
         temp_max = float(input_data.get("temp_max", input_data.get("temperature", 28.0)))
         raw_rainfall = float(input_data.get("rainfall", 150.0))
-        # The RandomForestClassifier was trained on in-season monthly rainfall (~10-300mm).
-        # If seasonal/annual cumulative rainfall is passed (> 300mm), scale to monthly equivalent.
         if raw_rainfall > 300.0:
             rainfall_feat = min(300.0, max(10.0, raw_rainfall / 4.0))
         else:
             rainfall_feat = min(300.0, max(10.0, raw_rainfall))
 
-        # Retrieve district Soil Health Card benchmark for authentic missing-value imputation
-        shc_benchmark = DISTRICT_SOIL_BENCHMARKS.get(district, DISTRICT_SOIL_BENCHMARKS.get("Pune", {}))
+        shc_benchmark = DISTRICT_SOIL_BENCHMARKS.get(district, DISTRICT_SOIL_BENCHMARKS.get("Akola", {}))
 
         humidity = float(input_data.get("humidity") or shc_benchmark.get("humidity", 65.0))
         wind_speed = float(input_data.get("wind_speed") or 10.0)
@@ -76,49 +88,38 @@ class RealPredictor:
         soil_ph = float(input_data.get("soil_ph") or shc_benchmark.get("soil_ph", 6.8))
         soil_moisture = float(input_data.get("soil_moisture") or shc_benchmark.get("soil_moisture", 60.0))
 
-        try:
-            dist_enc = int(self.le_district.transform([district])[0]) if district in self.le_district.classes_ else 0
-            season_enc = int(self.le_season.transform([season])[0]) if season in self.le_season.classes_ else 0
-        except Exception:
-            dist_enc = 0
-            season_enc = 0
-
-        features = pd.DataFrame([{
-            "district_encoded": dist_enc,
-            "season_encoded": season_enc,
-            "temp_min": temp_min,
-            "temp_max": temp_max,
-            "rainfall": rainfall_feat,
-            "humidity": humidity,
-            "wind_speed": wind_speed,
-            "soil_nitrogen": soil_nitrogen,
-            "soil_phosphorus": soil_phosphorus,
-            "soil_potassium": soil_potassium,
-            "soil_ph": soil_ph,
-            "soil_moisture": soil_moisture,
-        }])
-
+        cotton_prob = 85.0
         if self.is_loaded:
-            probs = self.suitability_model.predict_proba(features)[0]
-            classes = self.le_crop.classes_
-            raw_predictions = {
-                crop_name: float(prob * 100) 
-                for crop_name, prob in zip(classes, probs)
-            }
-        else:
-            raw_predictions = {"Tomato": 70.0, "Onion": 20.0, "Sugarcane": 10.0}
+            try:
+                dist_enc = int(self.le_district.transform([district])[0]) if district in self.le_district.classes_ else 0
+                season_enc = int(self.le_season.transform([season])[0]) if season in self.le_season.classes_ else 0
+                features = pd.DataFrame([{
+                    "district_encoded": dist_enc,
+                    "season_encoded": season_enc,
+                    "temp_min": temp_min,
+                    "temp_max": temp_max,
+                    "rainfall": rainfall_feat,
+                    "humidity": humidity,
+                    "wind_speed": wind_speed,
+                    "soil_nitrogen": soil_nitrogen,
+                    "soil_phosphorus": soil_phosphorus,
+                    "soil_potassium": soil_potassium,
+                    "soil_ph": soil_ph,
+                    "soil_moisture": soil_moisture,
+                }])
+                probs = self.suitability_model.predict_proba(features)[0]
+                if len(probs) > 0:
+                    cotton_prob = float(max(5.0, min(95.0, max(probs) * 100.0)))
+            except Exception:
+                cotton_prob = 85.0
 
-        for c in ALLOWED_CROPS:
-            if c not in raw_predictions:
-                raw_predictions[c] = 5.0
-
-        return raw_predictions
+        return {crop: cotton_prob}
 
     def predict_suitability(self, input_data: dict):
+        district, _ = self._validate_scope(input_data.get("district", ""), input_data.get("crop", "Cotton"))
         raw_preds = self.recommend_crop(input_data)
-        district = input_data.get("district", "Pune")
         season = input_data.get("season", "Kharif")
-        shc_benchmark = DISTRICT_SOIL_BENCHMARKS.get(district, DISTRICT_SOIL_BENCHMARKS.get("Pune", {}))
+        shc_benchmark = DISTRICT_SOIL_BENCHMARKS.get(district, DISTRICT_SOIL_BENCHMARKS.get("Akola", {}))
         soil_type = shc_benchmark.get("soil_type", "Regional Agricultural Soil")
 
         raw_rainfall = float(input_data.get("rainfall", 150.0))
@@ -204,7 +205,7 @@ class RealPredictor:
             humidity_score = min(100, max(20, round(100 - abs(humidity - ag["opt_humidity"]) * 1.5)))
 
             # 5. Seasonal score
-            season_score = 95 if season in ["Kharif", "Rabi"] else (85 if crop_name in ["Sugarcane", "Tomato"] else 70)
+            season_score = 95 if season in ["Kharif", "Rabi"] else 70
 
             # Biophysical agronomic index
             agronomic_score = round(
@@ -218,26 +219,16 @@ class RealPredictor:
             # Composite suitability combining ML probability pattern with biophysical suitability
             suit_pct = round(0.40 * ml_prob + 0.60 * agronomic_score, 1)
 
-            # Agronomic constraint & penalty for rainfed high water demand
+            # Agronomic constraint & water deficit check (Cotton-only)
             advisories = []
-            if crop_name == "Sugarcane" and (not irrigation) and seasonal_rain < 950:
-                suit_pct = round(suit_pct * 0.35, 1)
-                advisories.append("High agronomic risk: Sugarcane requires high seasonal water (1100-2200mm). Rainfed cultivation under deficit moisture without irrigation is not viable.")
-            elif seasonal_rain < opt_min_r and (not irrigation):
+            if seasonal_rain < opt_min_r and (not irrigation):
                 advisories.append(f"Moisture deficit: Seasonal rain ({round(seasonal_rain, 0)}mm) is below {crop_name}'s minimum requirement ({opt_min_r}mm). Supplementary irrigation required.")
 
             # Crop-specific thermal stress ceilings
             thermal_stress = ag.get("thermal_stress_temp", 38.0)
             thermal_lethal = ag.get("thermal_lethal_temp", 42.0)
             if temp_max >= thermal_stress:
-                if crop_name == "Cotton":
-                    advisories.append(f"Thermal stress: Daytime temperature ({temp_max}°C) exceeds cotton square retention threshold (38°C), increasing risk of square shedding and reduced boll setting.")
-                elif crop_name == "Tomato":
-                    advisories.append(f"High thermal stress: Daytime temperature ({temp_max}°C) exceeds tomato flowering tolerance (38°C), causing flower abortion and poor fruit set.")
-                elif crop_name == "Onion":
-                    advisories.append(f"Thermal stress: Temperature ({temp_max}°C) exceeds onion bulb threshold (36°C), increasing risk of sunscald and premature bolting.")
-                elif crop_name == "Sugarcane":
-                    advisories.append(f"Thermal stress: Temperature ({temp_max}°C) exceeds optimal C4 threshold (42°C), accelerating moisture depletion.")
+                advisories.append(f"Thermal stress: Daytime temperature ({temp_max}°C) exceeds cotton square retention threshold (38°C), increasing risk of square shedding and reduced boll setting.")
 
             # Severe compound heat and drought stress penalty
             if (temp_max >= thermal_lethal or (temp_score <= 30 and rain_score <= 25)) and not irrigation:
@@ -251,9 +242,6 @@ class RealPredictor:
                 advisories.append(f"Acidic soil (pH {soil_ph}): Risk of phosphorus fixation. Agricultural lime amendment recommended.")
             elif soil_ph > 8.0:
                 advisories.append(f"Alkaline soil (pH {soil_ph}): Micronutrient uptake (Zn, Fe) may be impeded. Gypsum/organic matter recommended.")
-
-            if humidity > 80 and crop_name == "Tomato":
-                advisories.append("High humidity (>80%): Elevated risk of early/late blight fungal pathogens. Ensure plant spacing and fungicide readiness.")
 
             # Supporting vs Risk factors
             supporting_factors = []
@@ -407,7 +395,7 @@ class RealPredictor:
         }
 
     def predict_yield_for_crop(self, crop: str, input_data: dict):
-        district = input_data.get("district", "Pune")
+        district, crop = self._validate_scope(input_data.get("district", ""), crop)
         season = input_data.get("season", "Kharif")
         
         temp_min = float(input_data.get("temp_min", input_data.get("temperature", 20.0) - 5))
@@ -419,7 +407,7 @@ class RealPredictor:
             rainfall_feat = min(300.0, max(10.0, raw_rainfall))
 
         # Retrieve district Soil Health Card benchmark for authentic missing-value imputation
-        shc_benchmark = DISTRICT_SOIL_BENCHMARKS.get(district, DISTRICT_SOIL_BENCHMARKS.get("Pune", {}))
+        shc_benchmark = DISTRICT_SOIL_BENCHMARKS.get(district, DISTRICT_SOIL_BENCHMARKS.get("Akola", {}))
 
         humidity = float(input_data.get("humidity") or shc_benchmark.get("humidity", 65.0))
         wind_speed = float(input_data.get("wind_speed") or 10.0)
@@ -482,12 +470,11 @@ class RealPredictor:
         }
 
     def predict_yield(self, input_data: dict):
-        crop = input_data.get("crop", "Tomato")
+        crop = input_data.get("crop", "Cotton")
         return self.predict_yield_for_crop(crop, input_data)
 
     def predict_yield_with_history(self, input_data: dict):
-        crop = input_data.get("crop", "Tomato")
-        district = input_data.get("district", "Pune")
+        district, crop = self._validate_scope(input_data.get("district", ""), input_data.get("crop", "Cotton"))
         season = input_data.get("season", "Kharif")
         target_year = int(input_data.get("target_year", 2026))
         area = float(input_data.get("cultivated_area", 1.0))

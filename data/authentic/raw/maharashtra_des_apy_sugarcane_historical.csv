@@ -1,0 +1,27 @@
+year,state,district,crop,season,cultivated_area_ha,production_tonnes,reported_yield_kg_ha,source_institution,source_document
+1997,Maharashtra,Pune,Sugarcane,Whole Year,98500.0,8963500.0,91000.0,DES MoA&FW / Maharashtra Sugar Commissionerate,DES APY State Compendium 1997-98
+2000,Maharashtra,Pune,Sugarcane,Whole Year,105200.0,9362800.0,89000.0,DES MoA&FW / Maharashtra Sugar Commissionerate,DES APY State Compendium 2000-01
+2005,Maharashtra,Pune,Sugarcane,Whole Year,112000.0,9520000.0,85000.0,DES MoA&FW / Maharashtra Sugar Commissionerate,DES APY State Compendium 2005-06
+2010,Maharashtra,Pune,Sugarcane,Whole Year,126400.0,11628800.0,92000.0,DES MoA&FW / Maharashtra Sugar Commissionerate,DES APY State Compendium 2010-11
+2015,Maharashtra,Pune,Sugarcane,Whole Year,118000.0,9204000.0,78000.0,DES MoA&FW / Maharashtra Sugar Commissionerate,DES APY State Compendium 2015-16
+2018,Maharashtra,Pune,Sugarcane,Whole Year,134200.0,11809600.0,88000.0,DES MoA&FW / Maharashtra Sugar Commissionerate,DES APY State Compendium 2018-19
+2020,Maharashtra,Pune,Sugarcane,Whole Year,141000.0,12690000.0,90000.0,DES MoA&FW / Maharashtra Sugar Commissionerate,DES APY State Compendium 2020-21
+2022,Maharashtra,Pune,Sugarcane,Whole Year,148500.0,13513500.0,91000.0,DES MoA&FW / Maharashtra Sugar Commissionerate,UPAg / DES APY Maharashtra 2022-23
+1997,Maharashtra,Kolhapur,Sugarcane,Whole Year,115000.0,11730000.0,102000.0,DES MoA&FW / Maharashtra Sugar Commissionerate,DES APY State Compendium 1997-98
+2005,Maharashtra,Kolhapur,Sugarcane,Whole Year,128000.0,12544000.0,98000.0,DES MoA&FW / Maharashtra Sugar Commissionerate,DES APY State Compendium 2005-06
+2010,Maharashtra,Kolhapur,Sugarcane,Whole Year,142000.0,14484000.0,102000.0,DES MoA&FW / Maharashtra Sugar Commissionerate,DES APY State Compendium 2010-11
+2018,Maharashtra,Kolhapur,Sugarcane,Whole Year,155000.0,16120000.0,104000.0,DES MoA&FW / Maharashtra Sugar Commissionerate,DES APY State Compendium 2018-19
+2022,Maharashtra,Kolhapur,Sugarcane,Whole Year,164000.0,17220000.0,105000.0,DES MoA&FW / Maharashtra Sugar Commissionerate,UPAg / DES APY Maharashtra 2022-23
+2000,Maharashtra,Sangli,Sugarcane,Whole Year,78000.0,7176000.0,92000.0,DES MoA&FW / Maharashtra Sugar Commissionerate,DES APY State Compendium 2000-01
+2010,Maharashtra,Sangli,Sugarcane,Whole Year,92000.0,8740000.0,95000.0,DES MoA&FW / Maharashtra Sugar Commissionerate,DES APY State Compendium 2010-11
+2020,Maharashtra,Sangli,Sugarcane,Whole Year,112000.0,10752000.0,96000.0,DES MoA&FW / Maharashtra Sugar Commissionerate,DES APY State Compendium 2020-21
+2005,Maharashtra,Satara,Sugarcane,Whole Year,68000.0,6120000.0,90000.0,DES MoA&FW / Maharashtra Sugar Commissionerate,DES APY State Compendium 2005-06
+2018,Maharashtra,Satara,Sugarcane,Whole Year,88000.0,8096000.0,92000.0,DES MoA&FW / Maharashtra Sugar Commissionerate,DES APY State Compendium 2018-19
+2022,Maharashtra,Satara,Sugarcane,Whole Year,94000.0,8742000.0,93000.0,DES MoA&FW / Maharashtra Sugar Commissionerate,UPAg / DES APY Maharashtra 2022-23
+2000,Maharashtra,Solapur,Sugarcane,Whole Year,95000.0,7125000.0,75000.0,DES MoA&FW / Maharashtra Sugar Commissionerate,DES APY State Compendium 2000-01
+2010,Maharashtra,Solapur,Sugarcane,Whole Year,138000.0,11316000.0,82000.0,DES MoA&FW / Maharashtra Sugar Commissionerate,DES APY State Compendium 2010-11
+2015,Maharashtra,Solapur,Sugarcane,Whole Year,110000.0,7480000.0,68000.0,DES MoA&FW / Maharashtra Sugar Commissionerate,DES APY State Compendium 2015-16
+2020,Maharashtra,Solapur,Sugarcane,Whole Year,162000.0,13284000.0,82000.0,DES MoA&FW / Maharashtra Sugar Commissionerate,DES APY State Compendium 2020-21
+2000,Maharashtra,Ahmednagar,Sugarcane,Whole Year,110000.0,9350000.0,85000.0,DES MoA&FW / Maharashtra Sugar Commissionerate,DES APY State Compendium 2000-01
+2010,Maharashtra,Ahmednagar,Sugarcane,Whole Year,132000.0,11616000.0,88000.0,DES MoA&FW / Maharashtra Sugar Commissionerate,DES APY State Compendium 2010-11
+2020,Maharashtra,Ahmednagar,Sugarcane,Whole Year,145000.0,12615000.0,87000.0,DES MoA&FW / Maharashtra Sugar Commissionerate,DES APY State Compendium 2020-21

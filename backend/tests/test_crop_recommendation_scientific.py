@@ -39,7 +39,7 @@ class TestCropRecommendationScientific:
         """Under excessive rainfall (>2500mm), cotton
         must receive excess water penalties."""
         input_data = {
-            "district": "Pune",
+            "district": "Akola",
             "season": "Kharif",
             "rainfall": 2800.0,
             "temp_max": 28.0,
@@ -145,7 +145,7 @@ class TestCropRecommendationScientific:
     def test_recommendation_ranking_order(self):
         """Suitability rankings must be monotonically ordered by suitability percentage."""
         input_data = {
-            "district": "Pune",
+            "district": "Akola",
             "season": "Kharif",
             "rainfall": 650.0,
             "temp_max": 27.0,

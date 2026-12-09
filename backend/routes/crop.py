@@ -3,6 +3,7 @@ from typing import Optional, List, Dict, Any
 from pathlib import Path
 import pandas as pd
 from fastapi import APIRouter, HTTPException, Query
+from backend.config import ALLOWED_CROPS, SUPPORTED_VIDARBHA_DISTRICTS
 from backend.schemas.request_schemas import CropRecommendRequest
 from backend.ml.predictor import predictor_instance
 from backend.database.db import save_prediction
@@ -19,9 +20,26 @@ AUTHENTIC_PANEL_PATH = Path("C:/Users/karta/.gemini/antigravity/scratch/AgriPred
 
 @router.post("/api/crop/recommend")
 def recommend_crop(req: CropRecommendRequest):
+    """Legacy cotton advisory endpoint strictly restricted to Cotton and six approved Vidarbha districts."""
+    if req.district not in SUPPORTED_VIDARBHA_DISTRICTS:
+        raise HTTPException(
+            status_code=422,
+            detail=f"District '{req.district}' is not supported. Only {', '.join(SUPPORTED_VIDARBHA_DISTRICTS)} are approved."
+        )
+    if (req.crop or "Cotton") not in ALLOWED_CROPS:
+        raise HTTPException(
+            status_code=422,
+            detail=f"Crop '{req.crop}' is not supported. AgriPredict-AI is strictly Cotton-only."
+        )
     try:
         inputs = req.model_dump()
         result = predictor_instance.predict_suitability(inputs)
+        result["deprecated"] = True
+        result["scope"] = "cotton_only_six_districts"
+        result["deprecation_notice"] = (
+            "Legacy /api/crop/recommend is restricted to Cotton decision-support across the six approved Vidarbha districts; "
+            "non-cotton crops and unapproved districts are disabled."
+        )
 
         # Save query to history SQLite DB (isolated transaction)
         try:
@@ -44,6 +62,8 @@ def recommend_crop(req: CropRecommendRequest):
         return result
     except HTTPException:
         raise
+    except ValueError as ve:
+        raise HTTPException(status_code=422, detail=str(ve))
     except Exception as e:
         logger.error("Crop suitability analysis error: %s", e, exc_info=True)
         raise HTTPException(status_code=500, detail="An internal error occurred during crop suitability analysis.")

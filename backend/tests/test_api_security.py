@@ -339,7 +339,7 @@ def test_valid_cotton_predict_workflow(client):
 def test_valid_crop_recommend_workflow(client):
     """Verify crop recommendation operates cleanly under the security middleware."""
     payload = {
-        "district": "Pune",
+        "district": "Akola",
         "season": "Kharif",
         "temperature": 27.5,
         "rainfall": 680.0,

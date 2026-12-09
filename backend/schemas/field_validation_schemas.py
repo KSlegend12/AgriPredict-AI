@@ -237,10 +237,8 @@ class FieldObservationRequest(BaseModel):
 
         if c == "Cotton" and (y_kg < 50.0 or y_kg > 3500.0):
             raise ValueError(f"Cotton yield {y_kg:.1f} kg/ha is outside biological limits (50 - 3500 kg/ha).")
-        elif c in ["Tomato", "Onion"] and (y_kg < 1000.0 or y_kg > 150000.0):
-            raise ValueError(f"{c} yield {y_kg/1000.0:.1f} t/ha is outside biological limits (1 - 150 t/ha).")
-        elif c == "Sugarcane" and (y_kg < 10000.0 or y_kg > 300000.0):
-            raise ValueError(f"Sugarcane yield {y_kg/1000.0:.1f} t/ha is outside biological limits (10 - 300 t/ha).")
+        if c not in ALLOWED_CROPS:
+            raise ValueError(f"Crop '{c}' is not supported. AgriPredict-AI is strictly dedicated to Cotton.")
 
         return self
 

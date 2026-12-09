@@ -103,7 +103,7 @@ def test_weather_contract_fallback_district(client):
 
 def test_crop_recommend_valid(client):
     payload = {
-        "district": "Pune",
+        "district": "Akola",
         "season": "Kharif",
         "temperature": 27.5,
         "rainfall": 680.0,
@@ -122,7 +122,7 @@ def test_crop_recommend_valid(client):
     data = response.json()
     validated = CropRecommendResponse.model_validate(data)
     assert validated.status == "success"
-    assert validated.district == "Pune"
+    assert validated.district == "Akola"
     assert validated.season == "Kharif"
     assert len(validated.recommendations) > 0
     top = validated.recommendations[0]
@@ -247,7 +247,7 @@ def test_crop_recommend_unsupported_season(client):
 
 def test_yield_predict_valid(client):
     payload = {
-        "district": "Pune",
+        "district": "Akola",
         "crop": "Cotton",
         "target_year": 2026,
         "season": "Kharif",
@@ -393,7 +393,9 @@ def test_cotton_xai_global_contract(client):
     data = response.json()
     validated = CottonXaiGlobalResponse.model_validate(data)
     assert validated.status == "success"
-    assert "TreeExplainer" in validated.methodology
+    assert "SHAP" in validated.methodology
+    assert validated.model_name == "Ridge_Delta_Rolling_SixDistricts_Thermal"
+    assert validated.sample_count == 160
     assert len(validated.global_feature_importance) > 0
     assert len(validated.top_10_features) == 10
 

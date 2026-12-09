@@ -1,0 +1,614 @@
+{
+  "backend\\ml\\artifacts\\final_model.pkl": {
+    "sha256": "3b0c2fda194cd923e4957b4637f3a97e5df3fd885623c9eb182588dca816bd8e",
+    "size_bytes": 146669
+  },
+  "backend\\ml\\artifacts\\final_cotton_yield_model.joblib": {
+    "sha256": "bd9a128f10b595271d686f074b40a6f129b400ae321a7f857214342855974a5b",
+    "size_bytes": 614083
+  },
+  "backend\\data\\vidarbha_cotton_model_ready_1997_2024.csv": {
+    "sha256": "1430370e066b41431cc164fb6f12759f7d1e97bb1cb4f590f77cad2b4ee53091",
+    "size_bytes": 151953
+  },
+  "data\\vidarbha_cotton_model_ready_1997_2024.csv": {
+    "sha256": "1430370e066b41431cc164fb6f12759f7d1e97bb1cb4f590f77cad2b4ee53091",
+    "size_bytes": 151953
+  },
+  "data\\cotton_2025_experimental_model_input.csv": {
+    "sha256": "9e7cf7c90812086b938a1908468b1458f10f4ae026607aeb6fdb9d538bea769f",
+    "size_bytes": 2355
+  },
+  "data\\cotton_2025_experimental_predictions.csv": {
+    "sha256": "2732d9b7e8fbbb7e887d94ac26a8ae2568a5347a83ee9d7b4e9c8310a3231dec",
+    "size_bytes": 592
+  },
+  "data\\cotton_2026_experimental_predictions.csv": {
+    "sha256": "1e7258012ea145c368b2bed330906a0832d9ef938cf520a6d73abd426b48af59",
+    "size_bytes": 1479
+  },
+  "data\\cotton_2025_2026_consolidated_experimental.csv": {
+    "sha256": "2042a3c2b34bcecbc7a8c8b09286adb2fbece86a769e4b0795a7b6aecc821c19",
+    "size_bytes": 695
+  },
+  "backend\\ml\\experiments\\experimental_2025_six_district_synthetic\\2025_six_district_metrics.json": {
+    "sha256": "a80d34381ce91fd9beecf2b877d83f7c76f0dfe76bd3fdebafa140b6a3b31903",
+    "size_bytes": 7618
+  },
+  "backend\\ml\\experiments\\experimental_2025_six_district_synthetic\\2025_six_district_predictions.csv": {
+    "sha256": "967127904ac4e7af7ae6567913e7ecb1edfce1db7a4fb9926c6f4d461ba5ea4c",
+    "size_bytes": 1392
+  },
+  "backend\\ml\\experiments\\experimental_2025_six_district_synthetic\\cv_2011_2023_folds.csv": {
+    "sha256": "6795a9fc16b76f114bf3487a047bb390de954ad9d7dbf39fb6e6a913a854e2ce",
+    "size_bytes": 59424
+  },
+  "backend\\ml\\experiments\\experimental_2025_six_district_synthetic\\cv_2011_2023_summary.csv": {
+    "sha256": "a29bc69fc27845d1075365ceb3ae39b81053d9e801c42a89c16136ec6115075e",
+    "size_bytes": 5826
+  },
+  "backend\\ml\\experiments\\experimental_2025_six_district_synthetic\\experiment_manifest.json": {
+    "sha256": "8381991fb902ec8cb7486618b2772fc495c794462c298921a64317c5c227618a",
+    "size_bytes": 3718
+  },
+  "backend\\ml\\experiments\\experimental_2025_six_district_synthetic\\locked_experimental_2025_model.joblib": {
+    "sha256": "01a755e83fe0303b22c0bdfacfeb6b5882ccba2edbe8c70924970f71cbb8b05e",
+    "size_bytes": 221554
+  },
+  "backend\\ml\\experiments\\experimental_2025_six_district_synthetic\\locked_model_config.json": {
+    "sha256": "4d09ba5304e516ea5aebe5e7ee65ded5868640fac9ac107f77a5b8abed09ebe6",
+    "size_bytes": 2606
+  },
+  "backend\\ml\\experiments\\experimental_2025_six_district_synthetic\\provenance_and_leakage_audit.json": {
+    "sha256": "1b8ac636039941367c33e7907504c13ae3e74fcf55e9c68c7b59e2e45002a29b",
+    "size_bytes": 4382
+  },
+  "backend\\ml\\experiments\\experimental_2025_six_district_synthetic\\README.md": {
+    "sha256": "cafa17a9227c15877443b08b6a0c32f622c930bcf78359322d002a41ff8b667a",
+    "size_bytes": 9107
+  },
+  "backend\\ml\\experiments\\experimental_2025_six_district_synthetic\\run_experiment.py": {
+    "sha256": "280dcd60843349ed9a8d2d34a2025d5abd62e9d387c7cc1b8ffcbafe19247a46",
+    "size_bytes": 38809
+  },
+  "backend\\ml\\experiments\\experimental_2025_six_district_synthetic\\six_district_biophysical_synth_1997_2024.csv": {
+    "sha256": "24aae18eb2b3e1027419760d64a02b0c9e91a5caa205d1587e7022ea92bdfd55",
+    "size_bytes": 872740
+  },
+  "backend\\ml\\experiments\\experimental_2025_six_district_synthetic\\six_district_existing_synth_provenance_filtered.csv": {
+    "sha256": "cc7e8381502f368489791acb4ddcc2c9ce294d1b0add44267f592a3d90bd92b6",
+    "size_bytes": 889747
+  },
+  "backend\\ml\\experiments\\experimental_2025_six_district_synthetic\\six_district_real_1997_2024.csv": {
+    "sha256": "77d0256c6f2b59e88787d2d43078d2209f78b5d8b1670bf5b4069c78ae41ca7b",
+    "size_bytes": 129181
+  },
+  "backend\\ml\\experiments\\experimental_2025_final_evaluation\\EVALUATION_REPORT.md": {
+    "sha256": "a0793c1e8bb57d0fe003bbf5f0991ffa656b4826b4f084ce514ac1a51b4a5217",
+    "size_bytes": 7302
+  },
+  "backend\\ml\\experiments\\experimental_2025_final_evaluation\\exp5_1997_2024_candidate.joblib": {
+    "sha256": "8c2aa02eb93dd1805479124d906d56e77c996d6e2a6188d7b293abc4d6c8d74c",
+    "size_bytes": 129972
+  },
+  "backend\\ml\\experiments\\experimental_2025_final_evaluation\\exp6_1997_2024_candidate.joblib": {
+    "sha256": "530402e2ea3438bc590b8d908bb1c33525ae9b8ebc53bf5a888593fb79943084",
+    "size_bytes": 134804
+  },
+  "backend\\ml\\experiments\\experimental_2025_final_evaluation\\phase_a_pipeline_audit.json": {
+    "sha256": "9614f7c7fdb4f650fc0482637e6c837f4344ef02730c01ceb49ec5864073ab0f",
+    "size_bytes": 5198
+  },
+  "backend\\ml\\experiments\\experimental_2025_final_evaluation\\phase_b_2025_comparison_district.csv": {
+    "sha256": "b79c7baf962621d05729823e601ab87c1c7848b6590a2e030f50101a13cdf95d",
+    "size_bytes": 3591
+  },
+  "backend\\ml\\experiments\\experimental_2025_final_evaluation\\phase_b_2025_comparison_overall.csv": {
+    "sha256": "9c9ab9326de702ce0c48ea758169b8395db98c2a22f85b1f6a381d64a7675092",
+    "size_bytes": 879
+  },
+  "backend\\ml\\experiments\\experimental_2025_final_evaluation\\phase_c_decision_gate.json": {
+    "sha256": "0d808130891ea88b186f78204fdd61d828b20871c099d2989c0c30ebf0124c3a",
+    "size_bytes": 6025
+  },
+  "backend\\ml\\experiments\\experimental_2025_final_evaluation\\run_final_2025_evaluation.py": {
+    "sha256": "2527ff4f7d66cf2242b0d336bed58a3bce793ca1572f3193db0ed99531b5b391",
+    "size_bytes": 32249
+  },
+  "backend\\ml\\experiments\\experimental_2025_improvement_research\\district_comparison.csv": {
+    "sha256": "45df4a267906cc612049a858998431a790a92d9cc4c968698a4db120b4caa186",
+    "size_bytes": 6550
+  },
+  "backend\\ml\\experiments\\experimental_2025_improvement_research\\experiment_manifest.json": {
+    "sha256": "85ef942dd86a4149c662920dd40abfc6c22defb8eb6002d0046ebc2f077cf8ab",
+    "size_bytes": 4126
+  },
+  "backend\\ml\\experiments\\experimental_2025_improvement_research\\EXPERIMENT_REPORT.md": {
+    "sha256": "2fd2982afed7d20cc3cb56e4fe04d592af6ccda624a81cc5affbc2689995c053",
+    "size_bytes": 11538
+  },
+  "backend\\ml\\experiments\\experimental_2025_improvement_research\\lodo_comparison.csv": {
+    "sha256": "6d09d353d3743586827c6993e027ec6209a0ebd3a83796135b6a2b12efbf913c",
+    "size_bytes": 7669
+  },
+  "backend\\ml\\experiments\\experimental_2025_improvement_research\\oof_predictions.csv": {
+    "sha256": "9ea1cdb0481a90be01f9591a1e1f71665f031f6cc8e68f252f439892a699be64",
+    "size_bytes": 16003
+  },
+  "backend\\ml\\experiments\\experimental_2025_improvement_research\\PLAN.md": {
+    "sha256": "f49e73906c169240b605af94bd34c9fffd071d08c0edf064dc83c439f9f411aa",
+    "size_bytes": 7044
+  },
+  "backend\\ml\\experiments\\experimental_2025_improvement_research\\pooled_comparison.csv": {
+    "sha256": "8540e3ab98ebd70e5a9abb8f88097aa6324f1bae00cf0c355dc3a7c406a9701c",
+    "size_bytes": 2344
+  },
+  "backend\\ml\\experiments\\experimental_2025_improvement_research\\regime_comparison.csv": {
+    "sha256": "52c42acd02f55c2fdb5bd16b4e36fc250046b3837d6b7ba627e198940f98719b",
+    "size_bytes": 8053
+  },
+  "backend\\ml\\experiments\\experimental_2025_improvement_research\\run_improvement_research.py": {
+    "sha256": "f8dc392d953ca89c58606065bbffe510861c28d004f9b026b262abbcc4f5d886",
+    "size_bytes": 40483
+  },
+  "backend\\ml\\experiments\\experimental_2025_improvement_research\\training_fold_district_diagnostics.csv": {
+    "sha256": "1337b0f94fc02f51359df43e0ae99dc40c2cbf5e71681deb9893701df7af0895",
+    "size_bytes": 1185
+  },
+  "backend\\ml\\experiments\\experimental_2025_improvement_research\\uncertainty_and_audit.json": {
+    "sha256": "0599f42e34dcbb69cf11a238b709748ac90846feda15c669fb16be792ba16759",
+    "size_bytes": 13903
+  },
+  "backend\\ml\\experiments\\experimental_2025_improvement_research\\year_comparison.csv": {
+    "sha256": "58857850b9ed819d33887127027967cfabe953d54f5fea0e6e11b3c3ead89038",
+    "size_bytes": 13678
+  },
+  "backend\\ml\\experiments\\experimental_phase3_nested_cv\\district_metrics.csv": {
+    "sha256": "3d845467aa20ed6aa4d11333401e87b4125c9a97e611084d79db2da8b23b510a",
+    "size_bytes": 24703
+  },
+  "backend\\ml\\experiments\\experimental_phase3_nested_cv\\feature_selection_audit.json": {
+    "sha256": "51e82cb16abf39506b7e5de4fe23824cc9ba7848179f55c1e94a1ca49b7e3f10",
+    "size_bytes": 36709
+  },
+  "backend\\ml\\experiments\\experimental_phase3_nested_cv\\FINAL_REPORT.md": {
+    "sha256": "86a146da2f21e0f199ed0fd40f28dbe59984fb54e1ff2828d82807d15467e5bf",
+    "size_bytes": 11051
+  },
+  "backend\\ml\\experiments\\experimental_phase3_nested_cv\\fold_manifest.json": {
+    "sha256": "28b1341d7ab33f22088bec5a4dbfa6cffbd5efdf4e3df4de457f19aa8a02e8be",
+    "size_bytes": 8174
+  },
+  "backend\\ml\\experiments\\experimental_phase3_nested_cv\\missingness_audit.csv": {
+    "sha256": "5273135e8a040f51a5a1b87ac34998fc997c129034b25e34309987b6bb5e2201",
+    "size_bytes": 30617
+  },
+  "backend\\ml\\experiments\\experimental_phase3_nested_cv\\model_configurations.json": {
+    "sha256": "d8fea2d8de28e68c8989b901378516f5aadce5afadbffd713e10fabdd280e34d",
+    "size_bytes": 15108
+  },
+  "backend\\ml\\experiments\\experimental_phase3_nested_cv\\paired_bootstrap_comparisons.csv": {
+    "sha256": "84b6d840f805a8e17adb258afce68324952d85843ab3050f3972886b087704cf",
+    "size_bytes": 11421
+  },
+  "backend\\ml\\experiments\\experimental_phase3_nested_cv\\phase3_data_and_audit.py": {
+    "sha256": "ebd54ac8f3227c9fe0ee7790fd10d18fa8dedf79b9d189dac24452985e6d9465",
+    "size_bytes": 10593
+  },
+  "backend\\ml\\experiments\\experimental_phase3_nested_cv\\phase3_nested_cv.py": {
+    "sha256": "9b78b8fd0828eda9c2ed99c12a53f734110f0ecf6912707c18196e39069f2aa8",
+    "size_bytes": 25216
+  },
+  "backend\\ml\\experiments\\experimental_phase3_nested_cv\\protected_hashes_after.json": {
+    "sha256": "45275afc94a444d15d998cc0ae7272e9e72308aa4dd2453cde9461b10cda5af3",
+    "size_bytes": 1143
+  },
+  "backend\\ml\\experiments\\experimental_phase3_nested_cv\\protected_hashes_before.json": {
+    "sha256": "45275afc94a444d15d998cc0ae7272e9e72308aa4dd2453cde9461b10cda5af3",
+    "size_bytes": 1143
+  },
+  "backend\\ml\\experiments\\experimental_phase3_nested_cv\\run_phase3.py": {
+    "sha256": "b27c282ee038d5757eba4e4e9207ecccb166dc3a81a07519918eb78609be5afd",
+    "size_bytes": 8427
+  },
+  "backend\\ml\\experiments\\experimental_phase3_nested_cv\\test_phase3_nested_cv.py": {
+    "sha256": "e5f45240779f5c2695e179d1862ff492ad188a3c4d48ea262cc06900cf221929",
+    "size_bytes": 4744
+  },
+  "backend\\ml\\experiments\\experimental_phase3_nested_cv\\trackA_metrics.json": {
+    "sha256": "1efed8ed6e504cbc216ec5885b1486be1b0f24a3f3de415dd7aa2bc8b12010e7",
+    "size_bytes": 12349
+  },
+  "backend\\ml\\experiments\\experimental_phase3_nested_cv\\trackA_oof_predictions.csv": {
+    "sha256": "3c8b5c8bbb75c0b36c73fd5c50fccbdb1e45a1ec610730eecd346c0b7de23e33",
+    "size_bytes": 20806
+  },
+  "backend\\ml\\experiments\\experimental_phase3_nested_cv\\trackB_metrics.json": {
+    "sha256": "c6e92e5baf4c65f85b5b0088b3da76b7ddfaa4a323e15fd0d6b5edc378d5b5b2",
+    "size_bytes": 19074
+  },
+  "backend\\ml\\experiments\\experimental_phase3_nested_cv\\trackB_oof_predictions.csv": {
+    "sha256": "5449e18b8594c069073a36f9829e80f2ca20ba74030803ade1a5e0b656bd7d5c",
+    "size_bytes": 28534
+  },
+  "backend\\ml\\experiments\\experimental_phase3_nested_cv\\year_metrics.csv": {
+    "sha256": "55a58f618e780d4ff17d9bf2584d61ba078bbafff80d021d045522817d944f27",
+    "size_bytes": 37496
+  },
+  "backend\\ml\\experiments\\experimental_phase4_error_and_data_feasibility\\auxiliary_data_feasibility.csv": {
+    "sha256": "bfa1da7be0589001c547583476a488c64efbf161b2b66da83f7ef0f9687ae300",
+    "size_bytes": 2908
+  },
+  "backend\\ml\\experiments\\experimental_phase4_error_and_data_feasibility\\district_dsa_probe.json": {
+    "sha256": "517de4e386f2d3562116a6468ac86d808de13466a0ab3517caa9bf48ee46187e",
+    "size_bytes": 4013
+  },
+  "backend\\ml\\experiments\\experimental_phase4_error_and_data_feasibility\\district_error_summary.csv": {
+    "sha256": "c11c0bf832a1e66d6bf987ea32e9a6fdbfb1a45e9f98a3861c1ba213cf7d62ce",
+    "size_bytes": 7578
+  },
+  "backend\\ml\\experiments\\experimental_phase4_error_and_data_feasibility\\FINAL_REPORT.md": {
+    "sha256": "66fc8069392fac7129de3343f32dc9890842cfae64fc6c149fc9230773551b2b",
+    "size_bytes": 12405
+  },
+  "backend\\ml\\experiments\\experimental_phase4_error_and_data_feasibility\\oof_error_diagnostics.csv": {
+    "sha256": "067fc29177fdacb4b8ddf55f57d48f2ca9d482f3879bf8f8712616c5662ed37f",
+    "size_bytes": 14066
+  },
+  "backend\\ml\\experiments\\experimental_phase4_error_and_data_feasibility\\phase4_diagnostics_summary.json": {
+    "sha256": "53059f40c48bfa5f10135b12970f11ad6b84d695b9ebfc682470922ca13c8f97",
+    "size_bytes": 2350
+  },
+  "backend\\ml\\experiments\\experimental_phase4_error_and_data_feasibility\\portal_probe_results.json": {
+    "sha256": "eaa67e2a34beb97a42a59eebf9592436b73c2628b5681834e48e144a51e5e15f",
+    "size_bytes": 6216
+  },
+  "backend\\ml\\experiments\\experimental_phase4_error_and_data_feasibility\\probe_district_dsa.py": {
+    "sha256": "dc0e280ce80944d8b1f22f5e44818750966db64fa7b43b674e6dafeef4321ff4",
+    "size_bytes": 1663
+  },
+  "backend\\ml\\experiments\\experimental_phase4_error_and_data_feasibility\\probe_sources_readonly.py": {
+    "sha256": "0b87dc44155b69ba86d5ca69799ef98862add7c675b20c90bb9a31beb3b9206d",
+    "size_bytes": 3714
+  },
+  "backend\\ml\\experiments\\experimental_phase4_error_and_data_feasibility\\protected_hashes_after.json": {
+    "sha256": "34f862f41af017457bac67a7abf42c9f085b17776b28c460c0b3dda5a2cda56b",
+    "size_bytes": 1216
+  },
+  "backend\\ml\\experiments\\experimental_phase4_error_and_data_feasibility\\protected_hashes_before.json": {
+    "sha256": "34f862f41af017457bac67a7abf42c9f085b17776b28c460c0b3dda5a2cda56b",
+    "size_bytes": 1216
+  },
+  "backend\\ml\\experiments\\experimental_phase4_error_and_data_feasibility\\run_phase4_audit.py": {
+    "sha256": "e60592e12d91dd92509c2f511d38c2ef14115e7a59b47483a308bfd2cff3a39b",
+    "size_bytes": 25092
+  },
+  "backend\\ml\\experiments\\experimental_phase4_error_and_data_feasibility\\taluka_data_source_inventory.csv": {
+    "sha256": "2f6b021e5c47826478b9991198881e20871fa4a1bbf4fd2b65610df9e79db97a",
+    "size_bytes": 5063
+  },
+  "backend\\ml\\experiments\\experimental_phase4_error_and_data_feasibility\\test_phase4_audit.py": {
+    "sha256": "593962c0f3042255170704f24342f216aca86f188603af267cb5e9a05e5665ac",
+    "size_bytes": 2966
+  },
+  "backend\\ml\\experiments\\experimental_phase4_error_and_data_feasibility\\year_error_summary.csv": {
+    "sha256": "64d02970115325a39daa457d7a584139a9e824407abd8ee07908f18d350f8427",
+    "size_bytes": 6712
+  },
+  "backend\\ml\\experiments\\experimental_phase4_error_and_data_feasibility\\yield_regime_error_summary.csv": {
+    "sha256": "c718c5b70a15115d29bcc3d8ad97fdbd3ccd5a45b38289c5aaa8f60a27bb2812",
+    "size_bytes": 2237
+  },
+  "backend\\ml\\experiments\\experimental_phase5_taluka_data_verification\\acquisition_verification_audit.json": {
+    "sha256": "33888e70d7bc2597a7a37c98525dc53627b8bd97cc3a686be8573235b1214b62",
+    "size_bytes": 3807
+  },
+  "backend\\ml\\experiments\\experimental_phase5_taluka_data_verification\\dept_and_sitemap_probe.json": {
+    "sha256": "cc30d69c40de9b19fe2e5ad0c55c5a636418114ddc76f8a145551dca95e00a7c",
+    "size_bytes": 11198
+  },
+  "backend\\ml\\experiments\\experimental_phase5_taluka_data_verification\\district_documents_catalog.json": {
+    "sha256": "01b2ddd3fbdc7e13a52c195b5c599a37002f8b16a5b2e63a134706b02eedf2ec",
+    "size_bytes": 233592
+  },
+  "backend\\ml\\experiments\\experimental_phase5_taluka_data_verification\\extended_portal_discovery.json": {
+    "sha256": "e70c0aedcf69598c826dff1919563ee1741bcc3fbda6d7ae155de07bdc818978",
+    "size_bytes": 129935
+  },
+  "backend\\ml\\experiments\\experimental_phase5_taluka_data_verification\\initial_pdf_inspection.json": {
+    "sha256": "c97476c9837ae86f8d12ee128b4d826a289fdfd03a751c9f99965d9c4c21579b",
+    "size_bytes": 31794
+  },
+  "backend\\ml\\experiments\\experimental_phase5_taluka_data_verification\\krishi_apy_taluka_probe.json": {
+    "sha256": "e063962ccf4db5f18c7921994ac77e61c05fba01999a09a1cdb866e799239f81",
+    "size_bytes": 11812
+  },
+  "backend\\ml\\experiments\\experimental_phase5_taluka_data_verification\\krishi_paginated_results.json": {
+    "sha256": "5bdfbc59eb1e5131d548ef28fccec2cf7f78801c11ec0072c2625872d45f77d0",
+    "size_bytes": 16919
+  },
+  "backend\\ml\\experiments\\experimental_phase5_taluka_data_verification\\official_portal_deep_probe.json": {
+    "sha256": "560dcee374804f10c642f7cbdbce8ba7869012245e0202c46f5c99a1adfe4597",
+    "size_bytes": 487319
+  },
+  "backend\\ml\\experiments\\experimental_phase5_taluka_data_verification\\protected_hashes_after_phase5.json": {
+    "sha256": "ee4654cc29daf88e1def72962335c1e544905bf5950f477036a4d0672a549a50",
+    "size_bytes": 1057
+  },
+  "backend\\ml\\experiments\\experimental_phase5_taluka_data_verification\\protected_hashes_before.json": {
+    "sha256": "ee4654cc29daf88e1def72962335c1e544905bf5950f477036a4d0672a549a50",
+    "size_bytes": 1057
+  },
+  "backend\\ml\\experiments\\experimental_phase5_taluka_data_verification\\protected_hashes_before_phase5.json": {
+    "sha256": "ee4654cc29daf88e1def72962335c1e544905bf5950f477036a4d0672a549a50",
+    "size_bytes": 1057
+  },
+  "backend\\ml\\experiments\\experimental_phase5_taluka_data_verification\\source_provenance_manifest.json": {
+    "sha256": "efab72fac69a3901163fa44b8fd0279e13a4dd2550fc826aaffa42f3abdd1e8c",
+    "size_bytes": 4226
+  },
+  "backend\\ml\\experiments\\experimental_phase5_taluka_data_verification\\targeted_dser_pages.json": {
+    "sha256": "7c50d943fe253b7d51a6624c60b8e7984cd1deae6dd5b3cef35173bf296d0727",
+    "size_bytes": 35955
+  },
+  "backend\\ml\\experiments\\experimental_phase5_taluka_data_verification\\authoritative_taluka_inventory.csv": {
+    "sha256": "cdf3eba228048fe661bb1031d5ebc950c4a8590a9d8554450deafdde17f6f366",
+    "size_bytes": 12653
+  },
+  "backend\\ml\\experiments\\experimental_phase5_taluka_data_verification\\district_reconciliation.csv": {
+    "sha256": "deda53dd6138c70d562970255b1a37da86a01c37f41ffbedbb05aea78608d4cd",
+    "size_bytes": 1655
+  },
+  "backend\\ml\\experiments\\experimental_phase5_taluka_data_verification\\dsr_document_inventory.csv": {
+    "sha256": "ee4fc3558c56b2a3d23c65face22f4073027e748a798435147e766756dd6f6ec",
+    "size_bytes": 6856
+  },
+  "backend\\ml\\experiments\\experimental_phase5_taluka_data_verification\\taluka_boundary_history.csv": {
+    "sha256": "4442079a2f43b50a0f9069b348d908a9715d1fc965dfcc2e09e998135cdbabd5",
+    "size_bytes": 2546
+  },
+  "backend\\ml\\experiments\\experimental_phase5_taluka_data_verification\\taluka_cotton_observations.csv": {
+    "sha256": "2070d1a1af6b14eb73a4274d7925731d959c3acd4dd44cd150d4c6322223914f",
+    "size_bytes": 35885
+  },
+  "backend\\ml\\experiments\\experimental_phase5_taluka_data_verification\\taluka_missingness_report.csv": {
+    "sha256": "7677ba87625459fc8699b6e56983b90d6b8786694df325eba401317ce3e26151",
+    "size_bytes": 4335
+  },
+  "backend\\ml\\experiments\\experimental_phase5_taluka_data_verification\\FINAL_REPORT.md": {
+    "sha256": "26ca81f52bd8841805f16d93d6ba75696bfac75d663b219493e70a97a8eb2816",
+    "size_bytes": 11567
+  },
+  "backend\\ml\\experiments\\experimental_phase6_district_calibration_modis\\build_modis_backfill.py": {
+    "sha256": "2cefc1aa0385e7b810b7d1afbe62b854b2eede4c4d77ac924b8f3ce084994855",
+    "size_bytes": 28419
+  },
+  "backend\\ml\\experiments\\experimental_phase6_district_calibration_modis\\calibration_oof_predictions.csv": {
+    "sha256": "5e05236c962f1c0a1bb4b32e2bbb4ed604bf003b23bd5c45522b24d854867add",
+    "size_bytes": 9393
+  },
+  "backend\\ml\\experiments\\experimental_phase6_district_calibration_modis\\combined_oof_predictions.csv": {
+    "sha256": "387005e0efdb6ccd14229d02f22b3a68f2fa0548cb4686c5b4cb03fb4b829302",
+    "size_bytes": 11078
+  },
+  "backend\\ml\\experiments\\experimental_phase6_district_calibration_modis\\district_metrics.csv": {
+    "sha256": "0865971d6088dfe12f37ac3373f4b2e5f1a05098cc56e9e33b149b06b77406df",
+    "size_bytes": 8112
+  },
+  "backend\\ml\\experiments\\experimental_phase6_district_calibration_modis\\FINAL_REPORT.md": {
+    "sha256": "2c29a9600376907e5b276f8e4c71aa17abb906315be1d0f1d359269e9d8a78ea",
+    "size_bytes": 10786
+  },
+  "backend\\ml\\experiments\\experimental_phase6_district_calibration_modis\\fold_manifest.json": {
+    "sha256": "f87f27417c0823bc2e5acb0402315c4cc6f4f75d2a1ae847ab48e45331257a87",
+    "size_bytes": 8220
+  },
+  "backend\\ml\\experiments\\experimental_phase6_district_calibration_modis\\modis_backfill_manifest.json": {
+    "sha256": "f77e6725980a2895d2f136786f363067eba0572ffb9bc2b2e4d3a2555749e330",
+    "size_bytes": 4145
+  },
+  "backend\\ml\\experiments\\experimental_phase6_district_calibration_modis\\modis_oof_predictions.csv": {
+    "sha256": "3f13bd5e37e0141eac3cbd32051398238ebd912933d65ff4590cc7c50a690ec0",
+    "size_bytes": 15563
+  },
+  "backend\\ml\\experiments\\experimental_phase6_district_calibration_modis\\modis_quality_report.csv": {
+    "sha256": "8329fe1a700aa35c588ebc2e49d2d7a4535f633e22059eb14ac76fdd0c9f236c",
+    "size_bytes": 12129
+  },
+  "backend\\ml\\experiments\\experimental_phase6_district_calibration_modis\\modis_stage_features.csv": {
+    "sha256": "35fb901b9f349e6fa500449326a0293336dcdd052501b7403b9503c3ffb27862",
+    "size_bytes": 63368
+  },
+  "backend\\ml\\experiments\\experimental_phase6_district_calibration_modis\\paired_comparisons.csv": {
+    "sha256": "738921976b1956eea8682b9e96f7b2856cf09403d04d40fec3060ee6a4ddc620",
+    "size_bytes": 5197
+  },
+  "backend\\ml\\experiments\\experimental_phase6_district_calibration_modis\\phase6_eval.py": {
+    "sha256": "efe7fef1929e5faf60fe621b6d6213ffb619c0f32a5ba43a6908574f76c03b3e",
+    "size_bytes": 6283
+  },
+  "backend\\ml\\experiments\\experimental_phase6_district_calibration_modis\\protected_hashes_after.json": {
+    "sha256": "2aec5e4403bd314d4f1f064d2cb95424a4992a532cab0a083a3385b76090fb3c",
+    "size_bytes": 4511
+  },
+  "backend\\ml\\experiments\\experimental_phase6_district_calibration_modis\\protected_hashes_before.json": {
+    "sha256": "2aec5e4403bd314d4f1f064d2cb95424a4992a532cab0a083a3385b76090fb3c",
+    "size_bytes": 4511
+  },
+  "backend\\ml\\experiments\\experimental_phase6_district_calibration_modis\\ref2_reproduction.json": {
+    "sha256": "213234ad5bca5c2d51dd3a6e847c6901dabd97048e1b6204e6867da00f704141",
+    "size_bytes": 8749
+  },
+  "backend\\ml\\experiments\\experimental_phase6_district_calibration_modis\\reproduce_ref2.py": {
+    "sha256": "83832f9876e0859b56a2bf9dc7926e4e178abce4587ef94177b59c93df63a8cb",
+    "size_bytes": 8278
+  },
+  "backend\\ml\\experiments\\experimental_phase6_district_calibration_modis\\run_calibration_cv.py": {
+    "sha256": "b84ce834a61258b4af54f961591f5a7c1b2655df13e7de3dec71b81f1b34193f",
+    "size_bytes": 10620
+  },
+  "backend\\ml\\experiments\\experimental_phase6_district_calibration_modis\\run_modis_and_combined_cv.py": {
+    "sha256": "edf6eeaf4f1f4674570526613540d040ba23fbf772b5629c277ca99e11d11adb",
+    "size_bytes": 13684
+  },
+  "backend\\ml\\experiments\\experimental_phase6_district_calibration_modis\\test_phase6.py": {
+    "sha256": "4e44098eabb02652da4ebc192f604e5f8276be11540cca173b9236556a0f910b",
+    "size_bytes": 4817
+  },
+  "backend\\ml\\experiments\\experimental_phase6_district_calibration_modis\\year_metrics.csv": {
+    "sha256": "6541eaddb52174ed6e1a1c40953e9d0cda9493e2bc7c4e025ff51bebeed5cf0b",
+    "size_bytes": 12365
+  },
+  "backend\\ml\\experiments\\experimental_phase7_modis_source_harmonization\\FINAL_REPORT.md": {
+    "sha256": "d4512281023185c8398669d8d861b580b8ef6962b474c19f28e19b4a93ab64e5",
+    "size_bytes": 7599
+  },
+  "backend\\ml\\experiments\\experimental_phase7_modis_source_harmonization\\modis_2017_2023_planetary_computer.csv": {
+    "sha256": "3ad6e18bfbef2eb47f0f01d056975a693bb2d09f8e916ee52eece60fa6a67fed",
+    "size_bytes": 203382
+  },
+  "backend\\ml\\experiments\\experimental_phase7_modis_source_harmonization\\modis_harmonized_2000_2023_features.csv": {
+    "sha256": "51d72038dd092822c4f5cd0b6ccbf6110a3964cc29c11db3337a2e8b2e2a52f0",
+    "size_bytes": 82648
+  },
+  "backend\\ml\\experiments\\experimental_phase7_modis_source_harmonization\\modis_processing_manifest.json": {
+    "sha256": "53ca19134a4a7152e21f5f3db2c517a19e4aab45ffb7a3b02d8c4128456edeff",
+    "size_bytes": 1261
+  },
+  "backend\\ml\\experiments\\experimental_phase7_modis_source_harmonization\\modis_quality_report.csv": {
+    "sha256": "41845200cd2c54f861c022ba6c9c441da9671c2470280edd26e0551505ef5fb0",
+    "size_bytes": 22414
+  },
+  "backend\\ml\\experiments\\experimental_phase7_modis_source_harmonization\\modis_source_manifest.json": {
+    "sha256": "2177e714cdeac3e4c2f87c7c7e6f8d98dd8bf94f6ddd994cf552b0b595724246",
+    "size_bytes": 5614
+  },
+  "backend\\ml\\experiments\\experimental_phase7_modis_source_harmonization\\modis_source_seam_comparison.csv": {
+    "sha256": "8e1688486ca5a42abf72ea81daf731dd9a7c7c0bd41665212a5552bd3a854c93",
+    "size_bytes": 25176
+  },
+  "backend\\ml\\experiments\\experimental_phase7_modis_source_harmonization\\protected_hashes_after.json": {
+    "sha256": "2cbc5749d5491cd3b962ad0f3f5205794dfe76567c12687f2aa806f1a93b6742",
+    "size_bytes": 9810
+  },
+  "backend\\ml\\experiments\\experimental_phase7_modis_source_harmonization\\protected_hashes_before.json": {
+    "sha256": "2cbc5749d5491cd3b962ad0f3f5205794dfe76567c12687f2aa806f1a93b6742",
+    "size_bytes": 9810
+  },
+  "backend\\ml\\experiments\\experimental_phase7_modis_source_harmonization\\seam_diagnostics_detail.json": {
+    "sha256": "86e01667e380a00f272cd3f24ae91aee7cf2f6b38b0a8ff845eac49bae04d389",
+    "size_bytes": 3261
+  },
+  "backend\\ml\\experiments\\experimental_phase7_modis_source_harmonization\\stage_a_pc_2017_2023.py": {
+    "sha256": "51b11d193dc64308ff8ee24c4f5d432ec709bb715ef10ba943a195f46540041d",
+    "size_bytes": 9447
+  },
+  "backend\\ml\\experiments\\experimental_phase7_modis_source_harmonization\\stage_b_seam_audit.py": {
+    "sha256": "e8842b3cfc2ce0953ebb0b64887aa365964920b6509cc525ef918ccf194289de",
+    "size_bytes": 11785
+  },
+  "backend\\ml\\experiments\\experimental_phase7_modis_source_harmonization\\stage_cd_harmonize_and_gate.py": {
+    "sha256": "e3e34a908f0b0442cf9df079495983d61a0fdebfb58b371513ef7e34100d861c",
+    "size_bytes": 10328
+  },
+  "backend\\ml\\experiments\\experimental_phase7_modis_source_harmonization\\stage_e_conditional_eval.py": {
+    "sha256": "b799f4899a0002cc2b53b2e160273f5ed07255871f756d3778669577a39795db",
+    "size_bytes": 6314
+  },
+  "backend\\ml\\experiments\\experimental_phase7_modis_source_harmonization\\test_phase7.py": {
+    "sha256": "9e0296ec70a356b8bf27d0cb0b6c7eff672db1bf1836bc38f07f13d451c69566",
+    "size_bytes": 3901
+  },
+  "backend\\ml\\future_forecasting\\predictor.py": {
+    "sha256": "43842dd62cdac731ede443abb95395125e6976bf954f560eb65d9c585ecb6642",
+    "size_bytes": 9848
+  },
+  "backend\\ml\\future_forecasting\\data_audit\\audit_manifest.json": {
+    "sha256": "6df39ecd2c9a2f3874bc77ac96ea585b308640f5b2b465bbca00bd6b577e68e0",
+    "size_bytes": 553
+  },
+  "backend\\ml\\future_forecasting\\data_audit\\DATA_AUDIT_GATE.md": {
+    "sha256": "378bc3d530fd19336d5f6914b42f3175217a54333d7c5655d9bd15c691daedec",
+    "size_bytes": 2206
+  },
+  "backend\\ml\\future_forecasting\\data_audit\\extract_smap_features.py": {
+    "sha256": "70868d5ecc7fff0a7d965ba6ab3488e12136e7276dc4b491f88f9758d1769ce9",
+    "size_bytes": 10000
+  },
+  "backend\\ml\\future_forecasting\\data_audit\\forecast_origin_safe_feature_rows.csv": {
+    "sha256": "9b57b9ca49e57f9bc961145abaf8ea02397d066434c1a5748ed29df03161818a",
+    "size_bytes": 442844
+  },
+  "backend\\ml\\future_forecasting\\data_audit\\forecast_origin_safe_hindcast_manifest.json": {
+    "sha256": "9f6adbc0b3aa2e7737dd78c30362282dd095a200c16d7bb80fb10c2ecb59a029",
+    "size_bytes": 617
+  },
+  "backend\\ml\\future_forecasting\\data_audit\\forecast_origin_safe_hindcast_predictions.csv": {
+    "sha256": "72201a2d9ce8bf18ae71fefffdb0ac19e98ad1321b27161922bd902be3f63ce6",
+    "size_bytes": 30414
+  },
+  "backend\\ml\\future_forecasting\\data_audit\\forecast_origin_safe_hindcast_summary.csv": {
+    "sha256": "7a7fea2b1156f52cb433f117685de90adb579d7a4e1aa201fe22aaea04891c17",
+    "size_bytes": 822
+  },
+  "backend\\ml\\future_forecasting\\data_audit\\forecast_origin_safe_smap_features.csv": {
+    "sha256": "197f03944d2e328806e3c5bebef360217618124e93271d84afcd9e4869ea566c",
+    "size_bytes": 175310
+  },
+  "backend\\ml\\future_forecasting\\data_audit\\future_forecast_audit.md": {
+    "sha256": "abed346ebd0a74a49c78e73566190f73d31d6d05868d224b1a961af943de6db7",
+    "size_bytes": 1202
+  },
+  "backend\\ml\\future_forecasting\\data_audit\\run_future_origin_audit.py": {
+    "sha256": "ec1d34705977f54d6e950ce5c19b4cdb0b49be5a194139afafcc0f4d6580e345",
+    "size_bytes": 6050
+  },
+  "backend\\ml\\future_forecasting\\data_audit\\run_smap_controlled_hindcast.py": {
+    "sha256": "fc668c9fe8fcfec1c500bd1ced75096a093b0af295be6f5bbb44d089addee000",
+    "size_bytes": 4920
+  },
+  "backend\\ml\\future_forecasting\\data_audit\\smap_controlled_hindcast_predictions.csv": {
+    "sha256": "4c57a931382f2f3d1c25d3c8d508028fea84964639c528400affa9fe135a8aae",
+    "size_bytes": 8630
+  },
+  "backend\\ml\\future_forecasting\\data_audit\\smap_controlled_hindcast_summary.csv": {
+    "sha256": "9348140d927612cd59702b2dea1fa59839c58b8640c0a840bb4d6eae6ac96ea3",
+    "size_bytes": 827
+  },
+  "backend\\ml\\future_forecasting\\data_audit\\STRICT_FORECAST_ORIGIN_AUDIT.md": {
+    "sha256": "115b2ff36e76d5b91f2fc8db4f9c64e2c5801bc79ce87efbb5946a17812aca86",
+    "size_bytes": 3557
+  },
+  "backend\\ml\\future_forecasting\\data_audit\\strict_forecast_origin_hindcast_5year_slice.csv": {
+    "sha256": "d11f5f94d0ab76cc42d1de190d4593c22ed31b02d3d6914e02fa5186597dac27",
+    "size_bytes": 349
+  },
+  "backend\\ml\\future_forecasting\\data_audit\\strict_forecast_origin_hindcast_manifest.json": {
+    "sha256": "0645c86ea8e3c9b2a07b3f561f76e67d67bfad4be9f9810517b18eaf3635d2a4",
+    "size_bytes": 337
+  },
+  "backend\\ml\\future_forecasting\\data_audit\\strict_forecast_origin_hindcast_predictions.csv": {
+    "sha256": "71300535a81e7acdc192ecfabe2196624f954c2eff0aee62dfbbb8b24840260f",
+    "size_bytes": 107095
+  },
+  "backend\\ml\\future_forecasting\\data_audit\\strict_forecast_origin_hindcast_summary.csv": {
+    "sha256": "d9231e099113021de6d46fc442bed03cdac6b2c40618c5a12cd353d869aa4bbb",
+    "size_bytes": 2019
+  },
+  "backend\\ml\\future_forecasting\\data_audit\\target_provenance_audit.csv": {
+    "sha256": "b2754b7d0a72dab68bfd121cbcd52aadc34324518da0101da39b8bc82adabe86",
+    "size_bytes": 14635
+  },
+  "backend\\ml\\future_forecasting\\data_audit\\target_provenance_summary.json": {
+    "sha256": "b8d184fcc7c7802e64232ea7976957926342b5c51b02cb232544584b20b78b3c",
+    "size_bytes": 251
+  },
+  "backend\\ml\\future_forecasting\\data_audit\\train_forecast_origin_safe_hindcast.py": {
+    "sha256": "6e57e9f79d01008037184ccddcb111b00c40a786fdccf3ec68ed59722f1e0438",
+    "size_bytes": 6878
+  },
+  "backend\\routes\\future_forecast.py": {
+    "sha256": "80c2f7f498e5842d889d13de77fca76a1021f213402f9be3c82737e8432d7584",
+    "size_bytes": 16315
+  }
+}

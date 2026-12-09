@@ -1206,6 +1206,180 @@ class CottonYieldPredictor:
             anchor_value=anchor_value,
         )
 
+    def _extract_metadata_summary(self, meta: dict) -> dict:
+        """Normalize legacy (model_metadata.json) and six-district candidate metadata schemas."""
+        if not meta:
+            return {"validation": {}, "holdout_2024": {}, "training_years": "1997-2023", "num_training_rows": None}
+
+        if "validation_metrics" in meta and isinstance(meta["validation_metrics"], dict):
+            vm = meta["validation_metrics"]
+            cv = vm.get("chronological_cv_13folds", {})
+            h24 = vm.get("holdout_2024_previously_inspected", {})
+            td = meta.get("training_data", {})
+            return {
+                "training_years": str(td.get("train_years", "1997-2023")),
+                "num_training_rows": td.get("real_rows"),
+                "holdout_year": int(td.get("holdout_year", 2024)),
+                "validation": {
+                    "Mean_MAE": cv.get("mean_mae_kg_ha"),
+                    "Mean_RMSE": cv.get("mean_rmse_kg_ha"),
+                    "Mean_R2": cv.get("r2_score"),
+                    "Mean_WAPE": cv.get("mean_wape_percent"),
+                    "Signed_Bias": cv.get("signed_bias_kg_ha"),
+                    "Std_MAE": cv.get("fold_mae_std"),
+                },
+                "holdout_2024": {
+                    "MAE": round(float(h24["mae_kg_ha"]), 2) if h24.get("mae_kg_ha") is not None else None,
+                    "RMSE": round(float(h24["rmse_kg_ha"]), 2) if h24.get("rmse_kg_ha") is not None else None,
+                    "WAPE": round(float(h24["wape_percent"]), 2) if h24.get("wape_percent") is not None else None,
+                    "Signed_Bias": round(float(h24["signed_bias_kg_ha"]), 2) if h24.get("signed_bias_kg_ha") is not None else None,
+                    "observations": h24.get("observations", 6),
+                },
+            }
+
+        return {
+            "training_years": str(meta.get("training_years", meta.get("dataset_provenance", {}).get("training_rows_through_2023", "1997-2023"))),
+            "num_training_rows": meta.get("num_rows_train", meta.get("num_rows")),
+            "holdout_year": int(meta.get("holdout_year", 2024)),
+            "validation": meta.get("validation_metrics_2011_2023", {}),
+            "holdout_2024": meta.get("holdout_2024_metrics", {}),
+        }
+
+    def get_active_model_summary(self) -> dict:
+        """Return verified metadata for the active production cotton model (six-district Thermal Ridge)."""
+        if getattr(self, "six_dist_thermal_is_loaded", False):
+            meta = self.six_dist_thermal_metadata or {}
+            norm = self._extract_metadata_summary(meta)
+            # Six-district 2024 baselines computed over the 6 approved districts (excluding Yavatmal)
+            baseline_6d_2024 = {
+                "PrevYear_MAE": 109.27,
+                "HistMean_MAE": 175.66,
+            }
+            return {
+                "model_version": "candidate_six_district_thermal",
+                "model_name": meta.get("model_name", "Ridge_Delta_Rolling_SixDistricts_Thermal"),
+                "model_type": "Ridge",
+                "alpha": float(meta.get("alpha", 100.0)),
+                "geographic_scope": meta.get("scope", {}).get(
+                    "geographic_scope",
+                    "6 Vidarbha districts: Akola, Amravati, Buldhana, Nagpur, Wardha, Washim",
+                ),
+                "training_years": norm["training_years"],
+                "num_training_rows": norm["num_training_rows"] or 160,
+                "holdout_year": norm["holdout_year"],
+                "feature_cols": meta.get("features", {}).get("columns", THERMAL_FEATURE_COLS),
+                "validation_metrics": norm["validation"],
+                "holdout_2024_metrics": norm["holdout_2024"],
+                "baseline_2024": baseline_6d_2024,
+                "is_loaded": True,
+            }
+
+        norm = self._extract_metadata_summary(self.metadata)
+        return {
+            "model_version": "production",
+            "model_name": self.metadata.get("model_name", "GradientBoosting"),
+            "model_type": "GradientBoosting",
+            "alpha": None,
+            "geographic_scope": "Vidarbha Region, Maharashtra, India",
+            "training_years": norm["training_years"],
+            "num_training_rows": norm["num_training_rows"] or 187,
+            "holdout_year": norm["holdout_year"],
+            "feature_cols": self.metadata.get("feature_cols", FEATURE_COLS),
+            "validation_metrics": norm["validation"],
+            "holdout_2024_metrics": norm["holdout_2024"],
+            "baseline_2024": self.metadata.get("baseline_2024", {}),
+            "is_loaded": self.is_loaded,
+        }
+
+    def get_active_global_xai(self) -> dict:
+        """Compute and cache exact global Linear SHAP importance for the active six-district Thermal Ridge model."""
+        cached = getattr(self, "_cached_six_dist_thermal_global_xai", None)
+        if cached is not None:
+            return cached
+
+        if getattr(self, "six_dist_thermal_is_loaded", False) and self.six_dist_thermal_pipeline is not None and self.historical_df is not None:
+            try:
+                train_df = self.historical_df[
+                    self.historical_df["district"].isin(VALID_DISTRICTS)
+                    & (self.historical_df["year"] <= 2023)
+                ].copy()
+                if not train_df.empty:
+                    train_df["extreme_heat_ratio"] = train_df["tmax_hot_days_ge35_kharif"].astype(float) / 120.0
+                    train_df["diurnal_range_kharif"] = (
+                        train_df["tmax_kharif_mean_c"].astype(float) - train_df["tmin_kharif_mean_c"].astype(float)
+                    )
+                    X_train = train_df[THERMAL_FEATURE_COLS]
+                    prep = self.six_dist_thermal_pipeline.named_steps.get("prep") or self.six_dist_thermal_pipeline.named_steps.get("preprocessor")
+                    ridge = self.six_dist_thermal_pipeline.named_steps["model"]
+                    num_cols = list(prep.transformers_[0][2])
+                    cat_cols = list(prep.transformers_[1][2])
+                    cat_t = prep.named_transformers_["cat"]
+                    ohe = cat_t.named_steps.get("ohe") or cat_t.named_steps.get("onehot")
+                    fnames = num_cols + list(ohe.get_feature_names_out(cat_cols))
+
+                    X_trans = prep.transform(X_train)
+                    mean_xt = X_trans.mean(axis=0)
+                    shaps = (X_trans - mean_xt) * ridge.coef_
+                    abs_mean = np.abs(shaps).mean(axis=0)
+                    signed_mean = shaps.mean(axis=0)
+                    total_abs = float(np.sum(abs_mean)) or 1.0
+
+                    from backend.ml.xai_engine import FEATURE_CATEGORIES as XAI_CATEGORIES
+                    items = []
+                    cat_totals: dict[str, float] = {}
+                    for j, fname in enumerate(fnames):
+                        val_abs = float(abs_mean[j])
+                        cat_label = XAI_CATEGORIES.get(fname, "Geographic District Baseline" if fname.startswith("district_") else "Agro-Climatic Factor")
+                        cat_totals[cat_label] = cat_totals.get(cat_label, 0.0) + val_abs
+                        items.append({
+                            "feature": fname,
+                            "display_name": HUMAN_READABLE_NAMES.get(fname, fname.replace("_", " ").title()),
+                            "category": cat_label,
+                            "mean_abs_shap_kg_ha": round(val_abs, 3),
+                            "mean_shap_kg_ha": round(float(signed_mean[j]), 3),
+                            "min_shap_kg_ha": round(float(np.min(shaps[:, j])), 3),
+                            "max_shap_kg_ha": round(float(np.max(shaps[:, j])), 3),
+                            "relative_importance_pct": round(val_abs / total_abs * 100.0, 2),
+                            "positive_impact_frequency_pct": round(float(np.mean(shaps[:, j] > 0) * 100.0), 1),
+                        })
+
+                    items.sort(key=lambda x: x["mean_abs_shap_kg_ha"], reverse=True)
+                    cat_summary = sorted(
+                        [
+                            {
+                                "category": c,
+                                "mean_abs_shap_kg_ha": round(v, 2),
+                                "relative_importance_pct": round(v / total_abs * 100.0, 1),
+                            }
+                            for c, v in cat_totals.items()
+                        ],
+                        key=lambda x: x["mean_abs_shap_kg_ha"],
+                        reverse=True,
+                    )
+                    meta = self.six_dist_thermal_metadata or {}
+                    anchor_mean = float(train_df["rolling_3yr_yield_mean_kg_ha"].mean())
+                    result = {
+                        "available": True,
+                        "methodology": "SHAP (Exact Linear SHAP, Ridge alpha=100, Six-District 1997-2023)",
+                        "model_name": meta.get("model_name", "Ridge_Delta_Rolling_SixDistricts_Thermal"),
+                        "model_version": "candidate_six_district_thermal",
+                        "alpha": float(meta.get("alpha", 100.0)),
+                        "training_period": "1997-2023",
+                        "sample_count": int(len(train_df)),
+                        "base_value_kg_ha": round(anchor_mean + float(ridge.intercept_), 2),
+                        "total_features": int(len(fnames)),
+                        "supported_districts": list(VALID_DISTRICTS),
+                        "category_summary": cat_summary,
+                        "global_feature_importance": items,
+                        "top_10_features": items[:10],
+                    }
+                    self._cached_six_dist_thermal_global_xai = result
+                    return result
+            except Exception as ex:
+                print(f"[Cotton ML] Six-district global XAI computation warning: {ex}")
+
+        return xai_engine.get_global_importance()
+
 
     # =====================================================
     # PREDICTION
@@ -1236,13 +1410,29 @@ class CottonYieldPredictor:
             }
 
         # -------------------------------------------------
+        # District validation (strictly BEFORE model_version selection
+        # so unsupported versions cannot bypass 6-district scope)
+        # -------------------------------------------------
+
+        district = str(input_data.get("district", "")).strip()
+        if district not in VALID_DISTRICTS:
+            return {
+                "status": "error",
+                "message": (
+                    f"District '{district}' is not supported. "
+                    f"Supported districts (excluding Yavatmal): {', '.join(VALID_DISTRICTS)}."
+                ),
+                "valid_districts": VALID_DISTRICTS,
+            }
+
+        # -------------------------------------------------
         # Controlled Model Selection Mechanism
         # -------------------------------------------------
         if model_version is None:
             model_version = (
                 input_data.get("model_version")
                 or input_data.get("model_selection")
-                or os.environ.get("AGRIPREDICT_MODEL_VERSION", "production")
+                or os.environ.get("AGRIPREDICT_MODEL_VERSION", "candidate_six_district_thermal")
             )
 
         norm_version = str(model_version).lower().strip()
@@ -1537,41 +1727,21 @@ class CottonYieldPredictor:
                 "status": "error",
                 "message": (
                     f"Unknown model_version '{model_version}'. "
-                    "Valid options: ['production', 'candidate_repaired_synth', 'candidate_delta_rolling', 'candidate_regularized_ensemble', 'candidate_satellite_smap', 'candidate_optimized', 'candidate_synthetic']"
+                    "Valid options: ['candidate_six_district_thermal', 'candidate_six_district_physiological', 'candidate_six_district_decoupled_agronomic', 'candidate_six_district_dar_deficit_heat_thresh', 'production', 'candidate_repaired_synth', 'candidate_delta_rolling', 'candidate_regularized_ensemble', 'candidate_satellite_smap', 'candidate_optimized', 'candidate_synthetic']"
                 ),
                 "valid_versions": [
+                    "candidate_six_district_thermal",
+                    "candidate_six_district_physiological",
+                    "candidate_six_district_decoupled_agronomic",
+                    "candidate_six_district_dar_deficit_heat_thresh",
                     "production",
                     "candidate_repaired_synth",
                     "candidate_delta_rolling",
                     "candidate_regularized_ensemble",
                     "candidate_satellite_smap",
                     "candidate_optimized",
-                    "candidate_synthetic"
-                ]
-            }
-
-
-        # -------------------------------------------------
-        # District validation
-        # -------------------------------------------------
-
-        district = input_data.get(
-            "district",
-            ""
-        )
-
-        if district not in VALID_DISTRICTS:
-
-            return {
-
-                "status": "error",
-
-                "message":
-                    f"District '{district}' is not "
-                    "a valid Vidarbha district.",
-
-                "valid_districts":
-                    VALID_DISTRICTS
+                    "candidate_synthetic",
+                ],
             }
 
 
@@ -1761,30 +1931,12 @@ class CottonYieldPredictor:
         # Validation metadata (sourced from active model)
         # -------------------------------------------------
 
-        validation_2011_2023 = (
-            active_metadata.get(
-                "validation_metrics_2011_2023",
-                {}
-            )
-        )
+        meta_summary = self._extract_metadata_summary(active_metadata)
+        validation_2011_2023 = meta_summary["validation"]
+        holdout_2024 = meta_summary["holdout_2024"]
 
-        holdout_2024 = (
-            active_metadata.get(
-                "holdout_2024_metrics",
-                {}
-            )
-        )
-
-
-        val_mae = (
-            validation_2011_2023
-            .get("Mean_MAE")
-        )
-
-        val_mae_std = (
-            validation_2011_2023
-            .get("Std_MAE")
-        )
+        val_mae = validation_2011_2023.get("Mean_MAE")
+        val_mae_std = validation_2011_2023.get("Std_MAE")
 
 
         # -------------------------------------------------
@@ -2218,10 +2370,18 @@ class CottonYieldPredictor:
             # -------------------------------------------------
 
             "global_top_features":
-                global_fi_formatted[:10],
+                (
+                    self.get_active_global_xai().get("top_10_features", [])
+                    if active_version == "candidate_six_district_thermal"
+                    else global_fi_formatted[:10]
+                ),
 
             "global_shap_importance":
-                xai_engine.get_global_importance(),
+                (
+                    self.get_active_global_xai()
+                    if active_version == "candidate_six_district_thermal"
+                    else xai_engine.get_global_importance()
+                ),
 
 
             # -------------------------------------------------

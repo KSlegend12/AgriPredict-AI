@@ -40,32 +40,43 @@ class TestSoilBenchmarkReliability:
             assert 100.0 <= bench["potassium"] <= 450.0
 
     def test_district_specific_fallback_distinct_from_akola(self):
-        """When soil inputs are omitted, Ratnagiri (Konkan) must receive acidic laterite benchmarks (pH ~5.8)
-        and must NOT silently receive Akola's alkaline vertisol benchmark (pH 7.5)."""
-        res_ratnagiri = client.post("/api/crop/recommend", json={
-            "district": "Ratnagiri",
+        """When soil inputs are omitted, distinct approved districts use their own SHC benchmarks
+        and unapproved Maharashtra districts (Ratnagiri, Pune) are rejected with HTTP 422."""
+        res_nagpur = client.post("/api/crop/recommend", json={
+            "district": "Nagpur",
             "season": "Kharif",
             "temperature": 27.0,
-            "rainfall": 2800.0,
-            "humidity": 85.0
+            "rainfall": 1000.0,
+            "humidity": 74.0
         })
-        assert res_ratnagiri.status_code == 200
-        data_rat = res_ratnagiri.json()
-        assert data_rat["missing_soil_inputs"] is True
-        assert "Laterit" in data_rat.get("soil_type", "") or "Coastal" in data_rat.get("soil_type", "")
-        assert "Konkan" in data_rat.get("farmer_guidance", "") or "Soil Health Card" in data_rat.get("farmer_guidance", "")
+        assert res_nagpur.status_code == 200
+        data_nagpur = res_nagpur.json()
+        assert data_nagpur["missing_soil_inputs"] is True
+        assert "Medium to Deep Black Vertisol" in data_nagpur.get("soil_type", "")
 
-        res_pune = client.post("/api/crop/recommend", json={
-            "district": "Pune",
+        res_buldhana = client.post("/api/crop/recommend", json={
+            "district": "Buldhana",
             "season": "Kharif",
-            "temperature": 27.0,
-            "rainfall": 700.0,
+            "temperature": 28.0,
+            "rainfall": 780.0,
             "humidity": 65.0
         })
-        assert res_pune.status_code == 200
-        data_pune = res_pune.json()
-        assert data_pune["missing_soil_inputs"] is True
-        assert "Inceptisol" in data_pune.get("soil_type", "") or "Medium Black" in data_pune.get("soil_type", "")
+        assert res_buldhana.status_code == 200
+        data_buldhana = res_buldhana.json()
+        assert data_buldhana["missing_soil_inputs"] is True
+        assert "Shallow" in data_buldhana.get("soil_type", "")
+        assert data_nagpur.get("soil_type") != data_buldhana.get("soil_type")
+
+        # Unapproved districts outside the 6 approved Vidarbha districts must return HTTP 422
+        for bad_dist in ("Ratnagiri", "Pune"):
+            res_bad = client.post("/api/crop/recommend", json={
+                "district": bad_dist,
+                "season": "Kharif",
+                "temperature": 27.0,
+                "rainfall": 700.0,
+                "humidity": 65.0
+            })
+            assert res_bad.status_code == 422
 
     def test_measured_soil_values_marked_distinct_from_estimated(self):
         """Supplied laboratory values must be marked as Measured, while omitted values must be marked as Estimated."""
@@ -169,9 +180,9 @@ class TestAgronomicStressScenarios:
     """Verifies physiological responses across soil and climatic extremes."""
 
     def test_acidic_soil_lime_amendment_advisory(self):
-        """At soil pH 5.0 (acidic laterite), phosphorus fixation advisory must trigger."""
+        """At soil pH 5.0 (acidic soil), phosphorus fixation advisory must trigger."""
         payload = {
-            "district": "Sindhudurg",
+            "district": "Akola",
             "season": "Kharif",
             "temperature": 28.0,
             "rainfall": 1500.0,

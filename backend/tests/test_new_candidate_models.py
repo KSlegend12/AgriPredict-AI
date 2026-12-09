@@ -61,12 +61,12 @@ def test_production_model_hash_invariant():
 
 
 def test_production_remains_default_model():
-    """Ensure default prediction without model_version uses validated production model."""
+    """Ensure default prediction without model_version uses the approved six-district Thermal Ridge model."""
     built = cotton_input_builder.build("Akola", 2024)
     res = cotton_predictor.predict(built["features"])
     assert res["status"] == "success"
-    assert res["model_version"] == "production"
-    assert "GradientBoosting" in res["model_name"]
+    assert res["model_version"] == "candidate_six_district_thermal"
+    assert "Thermal" in res["model_name"]
     assert res["model_selection_info"]["production_sha256"] == PRODUCTION_MODEL_HASH
 
 

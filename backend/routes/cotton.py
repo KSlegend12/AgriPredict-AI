@@ -1,5 +1,5 @@
 """
-Cotton yield prediction API routes for the 7 Vidarbha districts.
+Cotton yield prediction API routes for the 6 approved Vidarbha districts (excluding Yavatmal).
 """
 
 from fastapi import APIRouter, HTTPException
@@ -55,7 +55,7 @@ def predict_cotton_yield(req: CottonYieldPredictRequest):
                 predicted_yield=pred_val,
                 lower_bound=float(interval.get("lower_bound_kg_per_ha", 0.0)) if interval else None,
                 upper_bound=float(interval.get("upper_bound_kg_per_ha", 0.0)) if interval else None,
-                model_type=req.model_version or "production",
+                model_type=req.model_version or "candidate_six_district_thermal",
                 inputs=built.get("features", {})
             )
         except Exception as db_err:
@@ -122,25 +122,40 @@ def model_info():
         raise HTTPException(status_code=503, detail="Cotton yield model not loaded.")
 
     meta = cotton_predictor.metadata
+    summary = cotton_predictor.get_active_model_summary()
+    global_xai = cotton_predictor.get_active_global_xai()
+    top_10 = [
+        {
+            "feature": item["feature"],
+            "display_name": item.get("display_name", item["feature"]),
+            "importance": item.get("mean_abs_shap_kg_ha", item.get("importance", 0.0)),
+        }
+        for item in global_xai.get("top_10_features", [])
+    ] or cotton_predictor.feature_importance[:10]
+
     return {
         "status": "success",
-        "model_name": meta.get("model_name"),
+        "model_version": summary["model_version"],
+        "model_name": summary["model_name"],
+        "model_type": summary["model_type"],
+        "alpha": summary["alpha"],
         "crop": "Cotton (Gossypium hirsutum)",
-        "geographic_scope": "7 Vidarbha districts, Maharashtra, India",
-        "training_years": meta.get("training_years"),
-        "num_training_rows": meta.get("num_rows_train", meta.get("num_rows")),
+        "geographic_scope": summary["geographic_scope"],
+        "training_years": summary["training_years"],
+        "num_training_rows": summary["num_training_rows"],
         "temporal_validation": {
-            "strategy": "Expanding-window chronological (rolling-origin)",
-            "test_folds": "2011–2023 (13 folds)",
-            "holdout": "2024",
+            "strategy": "Expanding-window chronological CV (13 folds)",
+            "test_folds": "2011–2023 (13 folds, 78 observations)",
+            "holdout": "2024 (6 approved districts)",
             "leakage_prevention": "2024 remains an untouched final holdout",
         },
-        "validation_metrics": meta.get("validation_metrics_2011_2023"),
-        "holdout_2024_metrics": meta.get("holdout_2024_metrics"),
-        "total_features": len(meta.get("feature_cols", [])),
-        "feature_cols": meta.get("feature_cols"),
-        "top_10_features": cotton_predictor.feature_importance[:10],
-        "global_shap_importance": xai_engine.get_global_importance(),
+        "validation_metrics": summary["validation_metrics"],
+        "holdout_2024_metrics": summary["holdout_2024_metrics"],
+        "baseline_2024": summary["baseline_2024"],
+        "total_features": len(summary["feature_cols"]),
+        "feature_cols": summary["feature_cols"],
+        "top_10_features": top_10,
+        "global_shap_importance": global_xai,
         "all_models_comparison": meta.get("all_models_summary"),
         "candidate_model": {
             "available": cotton_predictor.candidate_is_loaded,
@@ -185,5 +200,5 @@ def model_info():
 
 @router.get("/xai/global")
 def get_global_xai():
-    """Return the global SHAP feature importance and explanation metadata."""
-    return {"status": "success", **xai_engine.get_global_importance()}
+    """Return global feature importance for the active six-district Thermal Ridge model."""
+    return {"status": "success", **cotton_predictor.get_active_global_xai()}

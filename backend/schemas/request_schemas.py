@@ -1,22 +1,14 @@
 from pydantic import BaseModel, Field, field_validator
 from typing import Optional, Literal
-from backend.config import ALLOWED_CROPS, MAHARASHTRA_DISTRICTS
+from backend.config import ALLOWED_CROPS, SUPPORTED_VIDARBHA_DISTRICTS
 
 def _normalize_district(v: str) -> str:
     cleaned = v.strip()
-    # Case-insensitive match against canonical 36 Maharashtra districts
-    for d in MAHARASHTRA_DISTRICTS:
+    for d in SUPPORTED_VIDARBHA_DISTRICTS:
         if d.lower() == cleaned.lower():
             return d
-    # Aliases
-    aliases = {
-        "aurangabad": "Chhatrapati Sambhajinagar",
-        "osmanabad": "Dharashiv",
-    }
-    if cleaned.lower() in aliases:
-        return aliases[cleaned.lower()]
     raise ValueError(
-        f"Invalid district '{v}'. Must be one of the 36 Maharashtra districts: {', '.join(sorted(MAHARASHTRA_DISTRICTS.keys()))}"
+        f"Invalid district '{v}'. Only the six approved Vidarbha cotton districts are supported (Yavatmal excluded): {', '.join(SUPPORTED_VIDARBHA_DISTRICTS)}."
     )
 
 def _normalize_season(v: str) -> str:
@@ -27,23 +19,35 @@ def _normalize_season(v: str) -> str:
     return cleaned
 
 class CropRecommendRequest(BaseModel):
-    district: str = Field(..., json_schema_extra={"example": "Pune"})
+    district: str = Field(..., json_schema_extra={"example": "Akola"})
+    crop: Optional[str] = Field("Cotton", json_schema_extra={"example": "Cotton"})
     season: str = Field(..., json_schema_extra={"example": "Kharif"})
     temperature: float = Field(..., ge=0, le=55, json_schema_extra={"example": 27.0})
     rainfall: float = Field(..., ge=0, le=5000, json_schema_extra={"example": 650.0})
     humidity: float = Field(..., ge=0, le=100, json_schema_extra={"example": 70.0})
     wind_speed: Optional[float] = Field(12.0, ge=0, le=100)
-    soil_ph: Optional[float] = Field(None, ge=3.0, le=11.0, json_schema_extra={"example": 6.5})
-    nitrogen: Optional[float] = Field(None, ge=0, le=400, json_schema_extra={"example": 80.0})
-    phosphorus: Optional[float] = Field(None, ge=0, le=300, json_schema_extra={"example": 45.0})
-    potassium: Optional[float] = Field(None, ge=0, le=500, json_schema_extra={"example": 60.0})
-    soil_moisture: Optional[float] = Field(None, ge=0, le=100, json_schema_extra={"example": 62.0})
+    soil_ph: Optional[float] = Field(None, ge=3.0, le=11.0, json_schema_extra={"example": 7.4})
+    nitrogen: Optional[float] = Field(None, ge=0, le=400, json_schema_extra={"example": 120.0})
+    phosphorus: Optional[float] = Field(None, ge=0, le=300, json_schema_extra={"example": 50.0})
+    potassium: Optional[float] = Field(None, ge=0, le=500, json_schema_extra={"example": 280.0})
+    soil_moisture: Optional[float] = Field(None, ge=0, le=100, json_schema_extra={"example": 60.0})
     irrigation: bool = Field(True)
     fertilizer_usage: float = Field(150.0, ge=0, le=600)
 
     @field_validator("district")
     def validate_district(cls, v):
         return _normalize_district(v)
+
+    @field_validator("crop")
+    def validate_crop(cls, v):
+        if v is None:
+            return "Cotton"
+        formatted = v.strip().capitalize()
+        if formatted not in ALLOWED_CROPS:
+            raise ValueError(
+                f"Crop '{v}' is not supported. AgriPredict-AI is strictly dedicated to Cotton only ({', '.join(ALLOWED_CROPS)})."
+            )
+        return formatted
 
     @field_validator("season")
     def validate_season(cls, v):
@@ -112,12 +116,12 @@ class CottonYieldPredictRequest(BaseModel):
 
     district: VIDARBHA_DISTRICTS = Field(..., json_schema_extra={"example": "Akola"})
     target_year: int = Field(..., ge=1997, le=2024, json_schema_extra={"example": 2024})
-    model_version: Optional[str] = Field("production", json_schema_extra={"example": "production"})
+    model_version: Optional[str] = Field("candidate_six_district_thermal", json_schema_extra={"example": "candidate_six_district_thermal"})
 
     model_config = {"json_schema_extra": {
         "example": {
             "district": "Akola",
             "target_year": 2024,
-            "model_version": "production"
+            "model_version": "candidate_six_district_thermal"
         }
     }}

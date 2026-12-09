@@ -10,6 +10,7 @@ import {
   Check,
   CheckCircle2,
   Database,
+  FlaskConical,
   History,
   MapPin,
   RefreshCw,
@@ -18,6 +19,7 @@ import {
 } from 'lucide-react';
 
 import {
+  getCotton2025ExperimentalPrediction,
   getCottonHistory,
   getCottonPredictionInput,
   getCottonWeather,
@@ -28,6 +30,7 @@ import WhyThisPrediction from '../components/WhyThisPrediction';
 
 
 const VIDARBHA_DISTRICTS = SUPPORTED_VIDARBHA_DISTRICTS;
+const EXPERIMENTAL_2025_DISTRICTS = SUPPORTED_VIDARBHA_DISTRICTS;
 
 const PRODUCTION_MODEL_VERSION = 'candidate_six_district_thermal';
 
@@ -174,6 +177,71 @@ export default function CottonYieldPage({
 
   const [errorMessage, setErrorMessage] =
     useState(null);
+
+  const [experimentalDistrict, setExperimentalDistrict] =
+    useState(initialDistrict);
+
+  const [experimental2025, setExperimental2025] =
+    useState(null);
+
+  const [loading2025, setLoading2025] =
+    useState(true);
+
+  const [error2025, setError2025] =
+    useState(null);
+
+  useEffect(() => {
+    setExperimentalDistrict(sanitizeDistrict(district));
+  }, [district]);
+
+  const loadExperimental2025 = async (targetDist = experimentalDistrict) => {
+    const safeDist = sanitizeDistrict(targetDist);
+    setLoading2025(true);
+    setError2025(null);
+    try {
+      const data = await getCotton2025ExperimentalPrediction(safeDist);
+      setExperimental2025(data);
+    } catch (err) {
+      setExperimental2025(null);
+      setError2025(
+        err?.response?.data?.detail ||
+        '2025 experimental evaluation results could not be loaded.'
+      );
+    } finally {
+      setLoading2025(false);
+    }
+  };
+
+  useEffect(() => {
+    let isMounted = true;
+    const safeDist = sanitizeDistrict(experimentalDistrict);
+    const fetch2025 = async () => {
+      setLoading2025(true);
+      setError2025(null);
+      try {
+        const data = await getCotton2025ExperimentalPrediction(safeDist);
+        if (isMounted) {
+          setExperimental2025(data);
+        }
+      } catch (err) {
+        if (isMounted) {
+          setExperimental2025(null);
+          setError2025(
+            err?.response?.data?.detail ||
+            '2025 experimental evaluation results could not be loaded.'
+          );
+        }
+      } finally {
+        if (isMounted) {
+          setLoading2025(false);
+        }
+      }
+    };
+    fetch2025();
+    return () => {
+      isMounted = false;
+    };
+  }, [experimentalDistrict]);
 
 
   // ==========================================================
@@ -1574,6 +1642,297 @@ export default function CottonYieldPage({
         </div>
 
       )}
+
+      {/* ======================================================
+          2025 EXPERIMENTAL END-OF-SEASON HINDCAST EVALUATION
+      ====================================================== */}
+
+      <section
+        aria-label="2025 Experimental Evaluation"
+        className="agri-card space-y-5 border border-blue-200 bg-white p-6 shadow-xs dark:border-blue-900/60 dark:bg-slate-900"
+      >
+        <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-4 dark:border-slate-800 lg:flex-row lg:items-start">
+          <div>
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-blue-800 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-300">
+              <FlaskConical className="h-3.5 w-3.5" />
+              <span>Experimental End-of-Season Hindcast · 2025</span>
+            </div>
+
+            <h2 className="mt-2.5 text-lg font-extrabold text-slate-900 dark:text-white">
+              2025 Experimental Out-of-Sample Evaluation
+            </h2>
+
+            <p className="mt-1 max-w-3xl text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+              Locked experimental{' '}
+              <strong className="font-semibold text-slate-700 dark:text-slate-200">
+                {experimental2025?.model?.name || 'HistGradientBoosting'}
+              </strong>{' '}
+              model (trained {experimental2025?.model?.training_period || '1997–2024'} on 6 districts:
+              166 real + 858 provenance-filtered synthetic rows, weight 0.10) evaluated as an{' '}
+              <strong>end-of-season hindcast using observed 2025 weather</strong>. Strictly separate from
+              the production GradientBoosting model and the 2024 final holdout.
+            </p>
+          </div>
+
+          <div className="shrink-0 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs dark:border-slate-700 dark:bg-slate-800/60">
+            <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              Selected Experimental Model
+            </span>
+            <span className="mt-0.5 block font-bold text-slate-900 dark:text-white">
+              {experimental2025?.model?.name || 'HistGradientBoosting'}
+            </span>
+            <span className="block font-mono text-[10px] text-slate-500 dark:text-slate-400">
+              Train {experimental2025?.model?.training_period || '1997–2024'} → Test {experimental2025?.target_year || 2025}
+            </span>
+            <span className="block font-mono text-[10px] text-slate-500 dark:text-slate-400">
+              6 Districts · Synth w={Number(experimental2025?.model?.synthetic_weight ?? 0.1).toFixed(2)}
+            </span>
+          </div>
+        </div>
+
+        {/* 6-District Selector Pills (excluding Yavatmal) */}
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mr-1">
+            2025 Hindcast District:
+          </span>
+          {EXPERIMENTAL_2025_DISTRICTS.map((d) => {
+            const active = experimentalDistrict === d;
+            return (
+              <button
+                key={d}
+                type="button"
+                onClick={() => setExperimentalDistrict(sanitizeDistrict(d))}
+                className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
+                  active
+                    ? 'border-blue-500 bg-blue-50 text-blue-800 dark:border-blue-400 dark:bg-blue-950/60 dark:text-blue-200'
+                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
+                }`}
+              >
+                {d}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Loading State */}
+        {loading2025 && (
+          <div className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs font-semibold text-slate-600 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-300">
+            <RefreshCw className="h-4 w-4 animate-spin text-blue-600 dark:text-blue-400" />
+            <span>Loading 2025 experimental evaluation for {experimentalDistrict}…</span>
+          </div>
+        )}
+
+        {/* Error State */}
+        {!loading2025 && error2025 && (
+          <div className="flex flex-col gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-800 dark:border-rose-800 dark:bg-rose-950/30 dark:text-rose-200 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-2.5">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
+              <div>
+                <strong className="block">2025 Experimental Evaluation Unavailable</strong>
+                <span>{typeof error2025 === 'string' ? error2025 : JSON.stringify(error2025)}</span>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => loadExperimental2025(experimentalDistrict)}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-rose-300 bg-white px-3 py-1.5 font-semibold text-rose-700 hover:bg-rose-100 dark:border-rose-700 dark:bg-slate-900 dark:text-rose-300 dark:hover:bg-rose-950"
+            >
+              <RefreshCw className="h-3.5 w-3.5" />
+              Retry
+            </button>
+          </div>
+        )}
+
+        {/* Data State */}
+        {!loading2025 && !error2025 && experimental2025 && (
+          <div className="space-y-4">
+            {/* Selected District 2025 Results */}
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 dark:border-slate-700 dark:bg-slate-800/50">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  Selected District
+                </span>
+                <span className="mt-1 block text-base font-extrabold text-slate-900 dark:text-white">
+                  {experimental2025.district}
+                </span>
+                <span className="text-[10px] text-slate-500 dark:text-slate-400">
+                  Test Year {experimental2025.target_year}
+                </span>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 dark:border-slate-700 dark:bg-slate-800/50">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  Provisional Benchmark (2025)
+                </span>
+                <span className="mt-1 block font-mono text-base font-extrabold text-slate-900 dark:text-white">
+                  {Number(experimental2025.actual?.yield_kg_ha).toFixed(2)} kg/ha
+                </span>
+                <span className="text-[10px] text-slate-500 dark:text-slate-400">
+                  {experimental2025.actual?.source || '2025-26 Third Advance Estimate (provisional)'}
+                </span>
+              </div>
+
+              <div className="rounded-xl border border-blue-200 bg-blue-50/60 p-3.5 dark:border-blue-800/60 dark:bg-blue-950/30">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">
+                  Predicted 2025 Yield
+                </span>
+                <span className="mt-1 block font-mono text-base font-extrabold text-blue-900 dark:text-blue-100">
+                  {Number(experimental2025.prediction?.predicted_yield_kg_ha).toFixed(2)} kg/ha
+                </span>
+                <span className="text-[10px] text-blue-700/80 dark:text-blue-300/80">
+                  {experimental2025?.model?.name || 'HistGradientBoosting'} Hindcast
+                </span>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 dark:border-slate-700 dark:bg-slate-800/50">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  Absolute Error
+                </span>
+                <span className="mt-1 block font-mono text-base font-extrabold text-slate-900 dark:text-white">
+                  {Number(experimental2025.error?.abs_error_kg_ha).toFixed(2)} kg/ha
+                </span>
+                <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                  Signed: {Number(experimental2025.error?.error_kg_ha) >= 0 ? '+' : ''}
+                  {Number(experimental2025.error?.error_kg_ha).toFixed(2)} kg/ha
+                </span>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 dark:border-slate-700 dark:bg-slate-800/50">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  Percentage Error
+                </span>
+                <span className="mt-1 block font-mono text-base font-extrabold text-slate-900 dark:text-white">
+                  {Number(experimental2025.error?.pct_error).toFixed(2)}%
+                </span>
+                <span className="text-[10px] text-slate-500 dark:text-slate-400">
+                  District Relative Error
+                </span>
+              </div>
+            </div>
+
+            {/* Overall 6-District 2025 Evaluation Metrics */}
+            <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 dark:border-slate-700 dark:bg-slate-800/40">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                  Overall 2025 Experimental Metrics (6 Vidarbha Districts)
+                </span>
+                <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                  Out-of-Sample Hindcast Summary
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
+                  <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    Overall MAE
+                  </span>
+                  <span className="mt-1 block font-mono text-sm font-extrabold text-slate-900 dark:text-white">
+                    {Number(experimental2025.overall_metrics?.MAE_kg_ha).toFixed(2)} kg/ha
+                  </span>
+                </div>
+
+                <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
+                  <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    Overall RMSE
+                  </span>
+                  <span className="mt-1 block font-mono text-sm font-extrabold text-slate-900 dark:text-white">
+                    {Number(experimental2025.overall_metrics?.RMSE_kg_ha).toFixed(2)} kg/ha
+                  </span>
+                </div>
+
+                <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
+                  <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    Overall R²
+                  </span>
+                  <span className="mt-1 block font-mono text-sm font-extrabold text-slate-900 dark:text-white">
+                    {Number(experimental2025.overall_metrics?.R2).toFixed(4)}
+                  </span>
+                </div>
+
+                <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
+                  <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    Overall MAPE
+                  </span>
+                  <span className="mt-1 block font-mono text-sm font-extrabold text-slate-900 dark:text-white">
+                    {Number(experimental2025.overall_metrics?.MAPE_percent).toFixed(2)}%
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* All Six-District 2025 Breakdown Table */}
+            {Array.isArray(experimental2025.district_results) && experimental2025.district_results.length > 0 && (
+              <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
+                <div className="border-b border-slate-100 px-4 py-2.5 dark:border-slate-800">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                    District-Wise 2025 Hindcast Breakdown (Six Approved Districts)
+                  </span>
+                </div>
+                <table className="w-full text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-slate-100 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:border-slate-800">
+                      <th className="px-4 py-2">District</th>
+                      <th className="px-3 py-2 text-right">3rd Adv. Est. (kg/ha)</th>
+                      <th className="px-3 py-2 text-right">Predicted (kg/ha)</th>
+                      <th className="px-3 py-2 text-right">Signed Error</th>
+                      <th className="px-3 py-2 text-right">Abs Error</th>
+                      <th className="px-4 py-2 text-right">% Error</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                    {experimental2025.district_results.map((row) => {
+                      const isSelected = row.district === experimental2025.district;
+                      return (
+                        <tr
+                          key={row.district}
+                          className={
+                            isSelected
+                              ? 'bg-blue-50/70 font-semibold dark:bg-blue-950/30'
+                              : 'hover:bg-slate-50/70 dark:hover:bg-slate-800/40'
+                          }
+                        >
+                          <td className="px-4 py-2 text-slate-800 dark:text-slate-200">{row.district}</td>
+                          <td className="px-3 py-2 text-right font-mono text-slate-700 dark:text-slate-300">
+                            {Number(row.actual_yield_kg_ha).toFixed(2)}
+                          </td>
+                          <td className="px-3 py-2 text-right font-mono text-blue-700 dark:text-blue-300">
+                            {Number(row.predicted_yield_kg_ha).toFixed(2)}
+                          </td>
+                          <td className="px-3 py-2 text-right font-mono text-slate-700 dark:text-slate-300">
+                            {Number(row.signed_error_kg_ha) >= 0 ? '+' : ''}
+                            {Number(row.signed_error_kg_ha).toFixed(2)}
+                          </td>
+                          <td className="px-3 py-2 text-right font-mono text-slate-700 dark:text-slate-300">
+                            {Number(row.abs_error_kg_ha).toFixed(2)}
+                          </td>
+                          <td className="px-4 py-2 text-right font-mono text-slate-700 dark:text-slate-300">
+                            {Number(row.pct_error).toFixed(2)}%
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            <div className="space-y-1 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+              <p>
+                <strong>End-of-Season Hindcast Disclaimer:</strong>{' '}
+                {experimental2025.note ||
+                  'This is an experimental end-of-season hindcast using observed 2025 weather (not a pre-season forecast). Negative R² indicates point errors do not uniformly outperform a simple mean baseline across the 6 districts. Strictly separate from the production GradientBoosting model and 2024 holdout.'}
+              </p>
+              <p>
+                <strong>Provisional Benchmark Disclaimer:</strong> Observed 2025 yield targets are{' '}
+                <span className="font-semibold text-slate-700 dark:text-slate-300">
+                  {experimental2025.actual?.source || '2025-26 Third Advance Estimates (provisional; non-final)'}
+                </span>{' '}
+                and may be revised when final official district statistics are published.
+              </p>
+            </div>
+          </div>
+        )}
+      </section>
 
     </div>
   );

@@ -95,13 +95,16 @@ def test_get_cotton_districts(client):
 
 
 def test_cotton_model_info(client):
-    """Verify /api/cotton/model/info returns transparent metadata without modifying artifacts."""
+    """Verify /api/cotton/model/info returns transparent metadata for the active six-district Thermal Ridge model."""
     response = client.get("/api/cotton/model/info")
     assert response.status_code == 200
     data = response.json()
     assert data["status"] == "success"
-    assert data["model_name"] == "GradientBoosting"
-    assert data["total_features"] == 36
+    assert data["model_name"] == "Ridge_Delta_Rolling_SixDistricts_Thermal"
+    assert data["model_version"] == "candidate_six_district_thermal"
+    assert data["num_training_rows"] == 160
+    assert data["alpha"] == 100.0
+    assert data["total_features"] == 38
     assert data["is_model_loaded"] is True
 
 
@@ -195,11 +198,14 @@ def test_experimental_2025_hindcast_valid(client):
     assert response.status_code == 200
     data = response.json()
     assert data["target_year"] == 2025
-    assert data["prediction_type"] == "experimental_out_of_sample_hindcast"
+    assert data["prediction_type"] == "experimental_end_of_season_hindcast"
     assert data["actual_target_available"] is True
+    assert data["actual"]["is_provisional"] is True
     assert "actual" in data
     assert "prediction" in data
     assert "overall_metrics" in data
+    assert len(data["supported_districts"]) == 6
+    assert "Yavatmal" not in data["supported_districts"]
 
 
 def test_experimental_2025_hindcast_invalid_district(client):
@@ -262,9 +268,9 @@ def test_future_forecast_invalid_district(client):
 # =====================================================================
 
 def test_crop_recommendation_valid(client):
-    """Verify /api/crop/recommend returns ranked crop suitability recommendations."""
+    """Verify /api/crop/recommend returns Cotton recommendation for an approved district."""
     payload = {
-        "district": "Pune",
+        "district": "Akola",
         "season": "Kharif",
         "temperature": 26.5,
         "rainfall": 600.0,
@@ -286,7 +292,7 @@ def test_crop_recommendation_valid(client):
 def test_crop_recommendation_invalid_soil_ph(client):
     """Verify validation error on out-of-range soil pH (e.g. 15.0)."""
     payload = {
-        "district": "Pune",
+        "district": "Akola",
         "season": "Kharif",
         "temperature": 26.5,
         "rainfall": 600.0,
@@ -302,9 +308,9 @@ def test_crop_recommendation_invalid_soil_ph(client):
 
 
 def test_yield_prediction_valid(client):
-    """Verify /api/yield/predict for supported crop."""
+    """Verify /api/yield/predict for supported crop and approved district."""
     payload = {
-        "district": "Pune",
+        "district": "Akola",
         "crop": "Cotton",
         "target_year": 2026,
         "season": "Kharif",

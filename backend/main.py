@@ -129,30 +129,18 @@ def health_check():
 
 
     # -----------------------------------------------------
-    # Cotton model metadata
+    # Cotton model metadata (active six-district Thermal Ridge summary)
     # -----------------------------------------------------
 
-    cotton_metadata = (
-        cotton_predictor.metadata
+    cotton_summary = (
+        cotton_predictor.get_active_model_summary()
         if cotton_predictor.is_loaded
         else {}
     )
 
-
-    cotton_validation = (
-        cotton_metadata.get(
-            "validation_metrics_2011_2023",
-            {}
-        )
-    )
-
-
-    cotton_holdout = (
-        cotton_metadata.get(
-            "holdout_2024_metrics",
-            {}
-        )
-    )
+    cotton_validation = cotton_summary.get("validation_metrics", {})
+    cotton_holdout = cotton_summary.get("holdout_2024_metrics", {})
+    cotton_baseline = cotton_summary.get("baseline_2024", {})
 
 
     # -----------------------------------------------------
@@ -233,9 +221,27 @@ def health_check():
                 # -----------------------------------------
 
                 "model":
-                    cotton_metadata.get(
+                    cotton_summary.get(
                         "model_name",
-                        "GradientBoosting"
+                        "Ridge_Delta_Rolling_SixDistricts_Thermal"
+                    ),
+
+                "model_version":
+                    cotton_summary.get(
+                        "model_version",
+                        "candidate_six_district_thermal"
+                    ),
+
+                "model_type":
+                    cotton_summary.get(
+                        "model_type",
+                        "Ridge"
+                    ),
+
+                "alpha":
+                    cotton_summary.get(
+                        "alpha",
+                        100.0
                     ),
 
                 "is_loaded":
@@ -247,15 +253,15 @@ def health_check():
                 # -----------------------------------------
 
                 "training_years":
-                    cotton_metadata.get(
+                    cotton_summary.get(
                         "training_years",
-                        "1997–2023"
+                        "1997-2023"
                     ),
 
                 "training_rows":
-                    cotton_metadata.get(
-                        "num_rows_train",
-                        187
+                    cotton_summary.get(
+                        "num_training_rows",
+                        160
                     ),
 
 
@@ -267,7 +273,7 @@ def health_check():
                     "2011–2023",
 
                 "temporal_folds":
-                    "2011–2023 (13-fold expanding window)",
+                    "2011–2023 (13-fold expanding window, 78 observations)",
 
                 "validation_mae_kg_ha":
                     cotton_validation.get(
@@ -284,6 +290,11 @@ def health_check():
                         "Mean_R2"
                     ),
 
+                "validation_wape_percent":
+                    cotton_validation.get(
+                        "Mean_WAPE"
+                    ),
+
                 "validation_mape_percent":
                     cotton_validation.get(
                         "Mean_MAPE"
@@ -295,7 +306,7 @@ def health_check():
                 # -----------------------------------------
 
                 "holdout_year":
-                    cotton_metadata.get(
+                    cotton_summary.get(
                         "holdout_year",
                         2024
                     ),
@@ -315,6 +326,11 @@ def health_check():
                         "R2"
                     ),
 
+                "holdout_wape_percent":
+                    cotton_holdout.get(
+                        "WAPE"
+                    ),
+
                 "holdout_mape_percent":
                     cotton_holdout.get(
                         "MAPE"
@@ -328,22 +344,12 @@ def health_check():
                 "baseline_2024": {
 
                     "previous_year_mae_kg_ha":
-                        cotton_metadata
-                        .get(
-                            "baseline_2024",
-                            {}
-                        )
-                        .get(
+                        cotton_baseline.get(
                             "PrevYear_MAE"
                         ),
 
                     "historical_mean_mae_kg_ha":
-                        cotton_metadata
-                        .get(
-                            "baseline_2024",
-                            {}
-                        )
-                        .get(
+                        cotton_baseline.get(
                             "HistMean_MAE"
                         )
                 }

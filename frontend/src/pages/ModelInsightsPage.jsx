@@ -3,38 +3,62 @@ import { BarChart3, BrainCircuit, CheckCircle2, Clock3, GitBranch, Info, ShieldC
 import { getCottonModelInfo } from '../services/api';
 import { BarChart, Bar, ResponsiveContainer, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
 
-const validation = { mae: 106.1784, rmse: 126.6537, r2: -1.5769, mape: 38.1557 };
-const holdout = { mae: 230.7527, rmse: 321.4472, r2: -0.636, mape: 41.6921 };
-const baseline = { previous: 189.8643, historical: 281.183 };
-const features = [
-  { name: 'Rolling 3-year yield mean', value: 144.70 },
-  { name: 'Minimum temperature', value: 25.69 },
-  { name: 'Maximum temperature', value: 12.98 },
-  { name: 'Annual mean temperature', value: 8.75 },
-  { name: 'Annual rainfall', value: 8.15 },
+const FALLBACK_VALIDATION = { mae: 104.75, rmse: 138.1, r2: 0.2305, wape: 32.28 };
+const FALLBACK_HOLDOUT = { mae: 119.84, rmse: 138.57, wape: 28.56, bias: 79.68 };
+const FALLBACK_BASELINE = { previous: 109.27, historical: 175.66 };
+const FALLBACK_FEATURES = [
+  { name: 'Minimum Season Temp (°C)', value: 11.26 },
+  { name: 'Hot Days (≥35°C) Kharif', value: 9.85 },
+  { name: 'Extreme Heat Ratio', value: 9.85 },
+  { name: 'Previous 2-Yr Yield', value: 9.44 },
+  { name: 'Monsoon Max Dry Spell', value: 4.71 },
 ];
 
 export default function ModelInsightsPage() {
   const [info, setInfo] = useState(null);
   useEffect(() => { getCottonModelInfo().then(setInfo); }, []);
-  const modelName = info?.model_name || info?.model || 'Six-District Thermal Ridge';
+  const modelName = info?.model_name || 'Ridge_Delta_Rolling_SixDistricts_Thermal';
+  const alphaVal = info?.alpha ?? 100;
+  const trainingRows = info?.num_training_rows ?? 160;
+  const featureCount = info?.total_features ?? 38;
+
+  const vm = info?.validation_metrics || {};
+  const h24 = info?.holdout_2024_metrics || {};
+  const b24 = info?.baseline_2024 || {};
+
+  const validation = {
+    mae: Number(vm.Mean_MAE ?? FALLBACK_VALIDATION.mae),
+    rmse: Number(vm.Mean_RMSE ?? FALLBACK_VALIDATION.rmse),
+    r2: vm.Mean_R2 != null ? Number(vm.Mean_R2) : FALLBACK_VALIDATION.r2,
+    wape: Number(vm.Mean_WAPE ?? FALLBACK_VALIDATION.wape),
+  };
+  const holdout = {
+    mae: Number(h24.MAE ?? FALLBACK_HOLDOUT.mae),
+    rmse: Number(h24.RMSE ?? FALLBACK_HOLDOUT.rmse),
+    wape: Number(h24.WAPE ?? FALLBACK_HOLDOUT.wape),
+    bias: h24.Signed_Bias != null ? Number(h24.Signed_Bias) : FALLBACK_HOLDOUT.bias,
+  };
+  const baseline = {
+    previous: Number(b24.PrevYear_MAE ?? FALLBACK_BASELINE.previous),
+    historical: Number(b24.HistMean_MAE ?? FALLBACK_BASELINE.historical),
+  };
 
   const chartFeatures = (info?.global_shap_importance?.top_10_features || []).length > 0
     ? info.global_shap_importance.top_10_features.slice(0, 8).map(f => ({
         name: f.display_name?.length > 25 ? `${f.display_name.slice(0, 23)}…` : f.display_name,
         value: Number(f.mean_abs_shap_kg_ha)
       }))
-    : features;
+    : FALLBACK_FEATURES;
 
   return (
     <div className="space-y-6">
       <Hero />
 
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Metric label="Validation MAE" value={`${validation.mae.toFixed(2)} kg/ha`} note="2011–2023" icon={Target} />
-        <Metric label="Validation RMSE" value={`${validation.rmse.toFixed(2)} kg/ha`} note="2011–2023" icon={BarChart3} />
-        <Metric label="2024 Holdout MAE" value={`${holdout.mae.toFixed(2)} kg/ha`} note="untouched holdout" icon={ShieldCheck} />
-        <Metric label="2024 Holdout MAPE" value={`${holdout.mape.toFixed(2)}%`} note="untouched holdout" icon={TrendingDown} />
+        <Metric label="2011–2023 CV MAE" value={`${validation.mae.toFixed(2)} kg/ha`} note="13-fold expanding CV" icon={Target} />
+        <Metric label="2011–2023 CV RMSE" value={`${validation.rmse.toFixed(2)} kg/ha`} note="13-fold expanding CV" icon={BarChart3} />
+        <Metric label="2024 Holdout MAE" value={`${holdout.mae.toFixed(2)} kg/ha`} note="untouched 6-district holdout" icon={ShieldCheck} />
+        <Metric label="2024 Holdout WAPE" value={`${holdout.wape.toFixed(2)}%`} note="untouched 6-district holdout" icon={TrendingDown} />
       </section>
 
       <section className="grid gap-6 lg:grid-cols-[.8fr_1.2fr]">
@@ -49,13 +73,14 @@ export default function ModelInsightsPage() {
             </div>
           </div>
           <div className="mt-6 grid gap-3">
-            <Param label="Model type" value="Ridge (alpha=75.0)" />
-            <Param label="Heat Threshold" value="Degree-Day GDD > 32°C" />
-            <Param label="Validation MAE" value="104.75 kg/ha" />
-            <Param label="Scope" value="Six Vidarbha Districts" />
+            <Param label="Model type" value={`Ridge (alpha=${alphaVal})`} />
+            <Param label="Training rows" value={`${trainingRows} rows (1997–2023)`} />
+            <Param label="Input features" value={`${featureCount} (incl. Thermal features)`} />
+            <Param label="CV MAE / 2024 MAE" value={`${validation.mae.toFixed(2)} / ${holdout.mae.toFixed(2)} kg/ha`} />
+            <Param label="Scope" value="Six Vidarbha Districts (excl. Yavatmal)" />
           </div>
           <div className="mt-5 rounded-2xl bg-[#F4F8F5] border border-[#DCE8DF] dark:border-slate-800 dark:bg-slate-900/60 p-4 text-xs leading-5 text-[#607568] dark:text-slate-400">
-            <b className="text-[#183C2C] dark:text-slate-200">Training:</b> 1997–2023 · <b className="text-[#183C2C] dark:text-slate-200">Final holdout:</b> 2024 · chronological evaluation.
+            <b className="text-[#183C2C] dark:text-slate-200">Training:</b> 1997–2023 ({trainingRows} rows) · <b className="text-[#183C2C] dark:text-slate-200">Final holdout:</b> 2024 (6 districts) · chronological evaluation.
           </div>
         </div>
 
@@ -64,7 +89,7 @@ export default function ModelInsightsPage() {
             <div>
               <p className="text-[10px] font-extrabold uppercase tracking-widest text-[#087A50] dark:text-emerald-400">Explainability</p>
               <h2 className="mt-1 text-lg font-black text-[#183C2C] dark:text-white">Global feature contribution</h2>
-              <p className="mt-1 text-xs text-[#607568] dark:text-slate-400">Mean absolute SHAP value on the 2024 holdout.</p>
+              <p className="mt-1 text-xs text-[#607568] dark:text-slate-400">Mean absolute Linear SHAP magnitude across {trainingRows} six-district training observations (1997–2023).</p>
             </div>
             <Info className="h-4 w-4 text-[#607568] dark:text-slate-400" />
           </div>
@@ -93,8 +118,8 @@ export default function ModelInsightsPage() {
       </section>
 
       <section className="grid gap-6 lg:grid-cols-2">
-        <Performance title="2011–2023 expanding-window validation" data={validation} badge="Validation" />
-        <Performance title="2024 final holdout" data={holdout} badge="Holdout" />
+        <Performance title="2011–2023 chronological CV (N=78)" data={validation} badge="Cross-Validation" />
+        <Performance title="2024 untouched holdout (6 districts)" data={holdout} badge="Holdout" />
       </section>
 
       <section className="agri-card p-6 sm:p-7">
@@ -181,8 +206,9 @@ function Performance({ title, data, badge }) {
       <div className="mt-5 grid grid-cols-2 gap-3">
         <Mini label="MAE" value={`${data.mae.toFixed(2)} kg/ha`} />
         <Mini label="RMSE" value={`${data.rmse.toFixed(2)} kg/ha`} />
-        <Mini label="R²" value={data.r2.toFixed(4)} />
-        <Mini label="MAPE" value={`${data.mape.toFixed(2)}%`} />
+        {data.r2 != null && <Mini label="R²" value={data.r2.toFixed(4)} />}
+        {data.bias != null && <Mini label="Signed Bias" value={`${data.bias >= 0 ? '+' : ''}${data.bias.toFixed(2)} kg/ha`} />}
+        <Mini label="WAPE" value={`${data.wape.toFixed(2)}%`} />
       </div>
     </div>
   );

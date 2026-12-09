@@ -1,0 +1,16 @@
+year,state,district,crop,season,cultivated_area_ha,production_tonnes,reported_yield_kg_ha,source_institution,source_document
+2002,Maharashtra,Nashik,Tomato,Kharif/Rabi,14000.0,252000.0,18000.0,National Horticulture Board (NHB) / DES,Indian Horticulture Database 2002
+2006,Maharashtra,Nashik,Tomato,Kharif/Rabi,18500.0,351500.0,19000.0,National Horticulture Board (NHB) / DES,Indian Horticulture Database 2006
+2011,Maharashtra,Nashik,Tomato,Kharif/Rabi,24000.0,528000.0,22000.0,National Horticulture Board (NHB) / DES,Horticultural Statistics at a Glance 2012
+2016,Maharashtra,Nashik,Tomato,Kharif/Rabi,31000.0,775000.0,25000.0,National Horticulture Board (NHB) / DES,Horticultural Statistics at a Glance 2017
+2019,Maharashtra,Nashik,Tomato,Kharif/Rabi,36500.0,985500.0,27000.0,National Horticulture Board (NHB) / DES,Horticultural Statistics at a Glance 2020
+2022,Maharashtra,Nashik,Tomato,Kharif/Rabi,41200.0,1153600.0,28000.0,National Horticulture Board (NHB) / UPAg,UPAg NHB Horticulture Compendium 2022-23
+2005,Maharashtra,Pune,Tomato,Kharif/Rabi,11500.0,230000.0,20000.0,National Horticulture Board (NHB) / DES,Indian Horticulture Database 2005
+2012,Maharashtra,Pune,Tomato,Kharif/Rabi,16000.0,384000.0,24000.0,National Horticulture Board (NHB) / DES,Horticultural Statistics at a Glance 2013
+2018,Maharashtra,Pune,Tomato,Kharif/Rabi,22400.0,604800.0,27000.0,National Horticulture Board (NHB) / DES,Horticultural Statistics at a Glance 2019
+2022,Maharashtra,Pune,Tomato,Kharif/Rabi,26800.0,777200.0,29000.0,National Horticulture Board (NHB) / UPAg,UPAg NHB Horticulture Compendium 2022-23
+2010,Maharashtra,Ahmednagar,Tomato,Kharif/Rabi,8500.0,170000.0,20000.0,National Horticulture Board (NHB) / DES,Horticultural Statistics at a Glance 2011
+2020,Maharashtra,Ahmednagar,Tomato,Kharif/Rabi,14200.0,355000.0,25000.0,National Horticulture Board (NHB) / DES,Horticultural Statistics at a Glance 2021
+2015,Maharashtra,Satara,Tomato,Kharif/Rabi,6200.0,142600.0,23000.0,National Horticulture Board (NHB) / DES,Horticultural Statistics at a Glance 2016
+2021,Maharashtra,Satara,Tomato,Kharif/Rabi,9800.0,245000.0,25000.0,National Horticulture Board (NHB) / DES,Horticultural Statistics at a Glance 2022
+2014,Maharashtra,Nagpur,Tomato,Rabi,4800.0,86400.0,18000.0,National Horticulture Board (NHB) / DES,Horticultural Statistics at a Glance 2015

@@ -135,7 +135,7 @@ def test_authentic_crop_biological_yield_ranges():
 def test_crop_recommendation_returns_experimental_notice():
     """Verify /api/crop/recommend returns experimental notices and provenance badges."""
     payload = {
-        "district": "Pune",
+        "district": "Akola",
         "season": "Kharif",
         "temperature": 27.0,
         "rainfall": 200.0,

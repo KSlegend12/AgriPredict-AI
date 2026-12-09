@@ -41,7 +41,7 @@ def test_production_invariants_preserved():
 
 
 def test_production_model_remains_default():
-    """When model_version is omitted, the production model must be served by default."""
+    """When model_version is omitted, the six-district Thermal Ridge model must be served by default."""
     res = client.post("/api/cotton/predict", json={
         "district": "Akola",
         "target_year": 2024
@@ -49,10 +49,10 @@ def test_production_model_remains_default():
     assert res.status_code == 200, res.text
     data = res.json()
     assert data["status"] == "success"
-    assert data["model_version"] == "production"
+    assert data["model_version"] == "candidate_six_district_thermal"
     assert data["satellite_features_used"] is False
-    assert data["model_name"] == "GradientBoosting"
-    assert data["model_selection_info"]["active_version"] == "production"
+    assert data["model_name"] == "Ridge_Delta_Rolling_SixDistricts_Thermal"
+    assert data["model_selection_info"]["active_version"] == "candidate_six_district_thermal"
     assert data["model_selection_info"]["satellite_features_used"] is False
 
 

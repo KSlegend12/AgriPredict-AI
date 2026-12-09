@@ -1,0 +1,611 @@
+{
+  "methodology": "SHAP (SHapley Additive exPlanations) TreeExplainer",
+  "model_name": "GradientBoostingRegressor (Validated Production Pipeline)",
+  "training_period": "1997-2023",
+  "sample_count": 187,
+  "base_value_kg_ha": 230.73,
+  "total_features": 42,
+  "category_summary": [
+    {
+      "category": "Historical Yield Trend",
+      "mean_abs_shap_kg_ha": 84.36,
+      "relative_importance_pct": 43.7
+    },
+    {
+      "category": "Temperature & Extremes",
+      "mean_abs_shap_kg_ha": 58.93,
+      "relative_importance_pct": 30.5
+    },
+    {
+      "category": "Meteorological / Rainfall",
+      "mean_abs_shap_kg_ha": 43.13,
+      "relative_importance_pct": 22.4
+    },
+    {
+      "category": "Agricultural Sown Area",
+      "mean_abs_shap_kg_ha": 5.38,
+      "relative_importance_pct": 2.8
+    },
+    {
+      "category": "Geographic District Baseline",
+      "mean_abs_shap_kg_ha": 1.11,
+      "relative_importance_pct": 0.6
+    }
+  ],
+  "global_feature_importance": [
+    {
+      "feature": "rolling_3yr_yield_mean_kg_ha",
+      "display_name": "3-Year Rolling Average Cotton Yield (kg/ha)",
+      "category": "Historical Yield Trend",
+      "mean_abs_shap_kg_ha": 81.321,
+      "mean_shap_kg_ha": -3.272,
+      "min_shap_kg_ha": -130.049,
+      "max_shap_kg_ha": 214.845,
+      "relative_importance_pct": 42.15,
+      "positive_impact_frequency_pct": 41.2
+    },
+    {
+      "feature": "tmin_min_c",
+      "display_name": "Minimum Season Temperature (\u00b0C)",
+      "category": "Temperature & Extremes",
+      "mean_abs_shap_kg_ha": 19.829,
+      "mean_shap_kg_ha": 0.442,
+      "min_shap_kg_ha": -37.211,
+      "max_shap_kg_ha": 66.785,
+      "relative_importance_pct": 10.28,
+      "positive_impact_frequency_pct": 37.4
+    },
+    {
+      "feature": "tmax_hot_days_ge35_kharif",
+      "display_name": "Hot Days (\u226535\u00b0C) in Kharif",
+      "category": "Temperature & Extremes",
+      "mean_abs_shap_kg_ha": 11.126,
+      "mean_shap_kg_ha": -0.583,
+      "min_shap_kg_ha": -26.136,
+      "max_shap_kg_ha": 29.349,
+      "relative_importance_pct": 5.77,
+      "positive_impact_frequency_pct": 47.1
+    },
+    {
+      "feature": "rainy_days_monsoon",
+      "display_name": "Monsoon Rainy Days",
+      "category": "Meteorological / Rainfall",
+      "mean_abs_shap_kg_ha": 6.961,
+      "mean_shap_kg_ha": 0.905,
+      "min_shap_kg_ha": -11.923,
+      "max_shap_kg_ha": 10.359,
+      "relative_importance_pct": 3.61,
+      "positive_impact_frequency_pct": 59.4
+    },
+    {
+      "feature": "cotton_area_000ha",
+      "display_name": "Cotton Sown Area (000 ha)",
+      "category": "Agricultural Sown Area",
+      "mean_abs_shap_kg_ha": 5.384,
+      "mean_shap_kg_ha": -0.021,
+      "min_shap_kg_ha": -18.269,
+      "max_shap_kg_ha": 16.358,
+      "relative_importance_pct": 2.79,
+      "positive_impact_frequency_pct": 42.2
+    },
+    {
+      "feature": "rainfall_monsoon_mm",
+      "display_name": "Monsoon Rainfall (mm)",
+      "category": "Meteorological / Rainfall",
+      "mean_abs_shap_kg_ha": 5.363,
+      "mean_shap_kg_ha": -0.6,
+      "min_shap_kg_ha": -25.162,
+      "max_shap_kg_ha": 12.259,
+      "relative_importance_pct": 2.78,
+      "positive_impact_frequency_pct": 63.1
+    },
+    {
+      "feature": "tmax_annual_mean_c",
+      "display_name": "Annual Mean Max Temperature (\u00b0C)",
+      "category": "Temperature & Extremes",
+      "mean_abs_shap_kg_ha": 4.994,
+      "mean_shap_kg_ha": 2.296,
+      "min_shap_kg_ha": -6.977,
+      "max_shap_kg_ha": 38.375,
+      "relative_importance_pct": 2.59,
+      "positive_impact_frequency_pct": 48.1
+    },
+    {
+      "feature": "tmax_kharif_mean_c",
+      "display_name": "Average Kharif Maximum Temperature (\u00b0C)",
+      "category": "Temperature & Extremes",
+      "mean_abs_shap_kg_ha": 4.95,
+      "mean_shap_kg_ha": -1.097,
+      "min_shap_kg_ha": -10.081,
+      "max_shap_kg_ha": 21.582,
+      "relative_importance_pct": 2.57,
+      "positive_impact_frequency_pct": 38.0
+    },
+    {
+      "feature": "max_dry_spell_monsoon_days",
+      "display_name": "Maximum Monsoon Dry Spell (Days)",
+      "category": "Meteorological / Rainfall",
+      "mean_abs_shap_kg_ha": 4.896,
+      "mean_shap_kg_ha": 0.043,
+      "min_shap_kg_ha": -4.853,
+      "max_shap_kg_ha": 127.287,
+      "relative_importance_pct": 2.54,
+      "positive_impact_frequency_pct": 10.7
+    },
+    {
+      "feature": "max_dry_spell_annual_days",
+      "display_name": "Maximum Annual Dry Spell (Days)",
+      "category": "Meteorological / Rainfall",
+      "mean_abs_shap_kg_ha": 4.357,
+      "mean_shap_kg_ha": -0.11,
+      "min_shap_kg_ha": -10.846,
+      "max_shap_kg_ha": 25.974,
+      "relative_importance_pct": 2.26,
+      "positive_impact_frequency_pct": 48.1
+    },
+    {
+      "feature": "rainfall_monsoon_mm_district_anomaly",
+      "display_name": "Monsoon Rainfall Anomaly (mm)",
+      "category": "Meteorological / Rainfall",
+      "mean_abs_shap_kg_ha": 4.348,
+      "mean_shap_kg_ha": 0.894,
+      "min_shap_kg_ha": -17.529,
+      "max_shap_kg_ha": 10.487,
+      "relative_importance_pct": 2.25,
+      "positive_impact_frequency_pct": 71.7
+    },
+    {
+      "feature": "tmax_max_c",
+      "display_name": "Peak Maximum Temperature (\u00b0C)",
+      "category": "Temperature & Extremes",
+      "mean_abs_shap_kg_ha": 4.139,
+      "mean_shap_kg_ha": 0.602,
+      "min_shap_kg_ha": -19.999,
+      "max_shap_kg_ha": 16.377,
+      "relative_importance_pct": 2.15,
+      "positive_impact_frequency_pct": 51.9
+    },
+    {
+      "feature": "tmin_kharif_mean_c",
+      "display_name": "Average Kharif Minimum Temperature (\u00b0C)",
+      "category": "Temperature & Extremes",
+      "mean_abs_shap_kg_ha": 4.088,
+      "mean_shap_kg_ha": -0.336,
+      "min_shap_kg_ha": -5.314,
+      "max_shap_kg_ha": 12.4,
+      "relative_importance_pct": 2.12,
+      "positive_impact_frequency_pct": 32.6
+    },
+    {
+      "feature": "tmin_annual_mean_c",
+      "display_name": "Annual Mean Min Temperature (\u00b0C)",
+      "category": "Temperature & Extremes",
+      "mean_abs_shap_kg_ha": 3.202,
+      "mean_shap_kg_ha": 0.436,
+      "min_shap_kg_ha": -13.526,
+      "max_shap_kg_ha": 15.547,
+      "relative_importance_pct": 1.66,
+      "positive_impact_frequency_pct": 57.2
+    },
+    {
+      "feature": "rainfall_annual_mm",
+      "display_name": "Annual Total Rainfall (mm)",
+      "category": "Meteorological / Rainfall",
+      "mean_abs_shap_kg_ha": 2.877,
+      "mean_shap_kg_ha": -0.045,
+      "min_shap_kg_ha": -12.697,
+      "max_shap_kg_ha": 11.105,
+      "relative_importance_pct": 1.49,
+      "positive_impact_frequency_pct": 52.9
+    },
+    {
+      "feature": "rainfall_kharif_mm",
+      "display_name": "Kharif Rainfall (mm)",
+      "category": "Meteorological / Rainfall",
+      "mean_abs_shap_kg_ha": 2.694,
+      "mean_shap_kg_ha": 0.051,
+      "min_shap_kg_ha": -5.66,
+      "max_shap_kg_ha": 6.728,
+      "relative_importance_pct": 1.4,
+      "positive_impact_frequency_pct": 38.5
+    },
+    {
+      "feature": "tmax_kharif_mean_c_district_anomaly",
+      "display_name": "Kharif Max Temperature Anomaly (\u00b0C)",
+      "category": "Temperature & Extremes",
+      "mean_abs_shap_kg_ha": 2.409,
+      "mean_shap_kg_ha": 0.044,
+      "min_shap_kg_ha": -11.588,
+      "max_shap_kg_ha": 7.149,
+      "relative_importance_pct": 1.25,
+      "positive_impact_frequency_pct": 48.7
+    },
+    {
+      "feature": "rainfall_kharif_mm_district_anomaly",
+      "display_name": "Kharif Rainfall Anomaly (mm)",
+      "category": "Meteorological / Rainfall",
+      "mean_abs_shap_kg_ha": 2.317,
+      "mean_shap_kg_ha": -0.247,
+      "min_shap_kg_ha": -7.595,
+      "max_shap_kg_ha": 9.388,
+      "relative_importance_pct": 1.2,
+      "positive_impact_frequency_pct": 63.1
+    },
+    {
+      "feature": "tmin_kharif_mean_c_district_anomaly",
+      "display_name": "Kharif Min Temperature Anomaly (\u00b0C)",
+      "category": "Temperature & Extremes",
+      "mean_abs_shap_kg_ha": 2.153,
+      "mean_shap_kg_ha": 0.194,
+      "min_shap_kg_ha": -5.247,
+      "max_shap_kg_ha": 6.193,
+      "relative_importance_pct": 1.12,
+      "positive_impact_frequency_pct": 46.5
+    },
+    {
+      "feature": "previous_2year_yield_kg_ha",
+      "display_name": "Previous 2-Year Cotton Yield (kg/ha)",
+      "category": "Historical Yield Trend",
+      "mean_abs_shap_kg_ha": 1.969,
+      "mean_shap_kg_ha": 0.527,
+      "min_shap_kg_ha": -5.222,
+      "max_shap_kg_ha": 7.75,
+      "relative_importance_pct": 1.02,
+      "positive_impact_frequency_pct": 47.6
+    },
+    {
+      "feature": "max_dry_spell_kharif_days",
+      "display_name": "Maximum Kharif Dry Spell (Days)",
+      "category": "Meteorological / Rainfall",
+      "mean_abs_shap_kg_ha": 1.676,
+      "mean_shap_kg_ha": 0.074,
+      "min_shap_kg_ha": -3.138,
+      "max_shap_kg_ha": 6.938,
+      "relative_importance_pct": 0.87,
+      "positive_impact_frequency_pct": 47.6
+    },
+    {
+      "feature": "tmax_monsoon_mean_c",
+      "display_name": "Monsoon Mean Max Temperature (\u00b0C)",
+      "category": "Temperature & Extremes",
+      "mean_abs_shap_kg_ha": 1.569,
+      "mean_shap_kg_ha": 0.116,
+      "min_shap_kg_ha": -9.489,
+      "max_shap_kg_ha": 1.984,
+      "relative_importance_pct": 0.81,
+      "positive_impact_frequency_pct": 80.7
+    },
+    {
+      "feature": "rainfall_max_1day_monsoon_mm",
+      "display_name": "Monsoon 1-Day Max Rainfall (mm)",
+      "category": "Meteorological / Rainfall",
+      "mean_abs_shap_kg_ha": 1.445,
+      "mean_shap_kg_ha": 0.183,
+      "min_shap_kg_ha": -1.596,
+      "max_shap_kg_ha": 31.426,
+      "relative_importance_pct": 0.75,
+      "positive_impact_frequency_pct": 15.0
+    },
+    {
+      "feature": "rainy_days_kharif",
+      "display_name": "Kharif Rainy Days",
+      "category": "Meteorological / Rainfall",
+      "mean_abs_shap_kg_ha": 1.113,
+      "mean_shap_kg_ha": -0.941,
+      "min_shap_kg_ha": -8.082,
+      "max_shap_kg_ha": 2.514,
+      "relative_importance_pct": 0.58,
+      "positive_impact_frequency_pct": 10.2
+    },
+    {
+      "feature": "previous_year_yield_kg_ha",
+      "display_name": "Previous Year Cotton Yield (kg/ha)",
+      "category": "Historical Yield Trend",
+      "mean_abs_shap_kg_ha": 1.072,
+      "mean_shap_kg_ha": 0.213,
+      "min_shap_kg_ha": -3.928,
+      "max_shap_kg_ha": 4.832,
+      "relative_importance_pct": 0.56,
+      "positive_impact_frequency_pct": 61.5
+    },
+    {
+      "feature": "max_5day_rain_monsoon_mm",
+      "display_name": "Monsoon 5-Day Max Rainfall (mm)",
+      "category": "Meteorological / Rainfall",
+      "mean_abs_shap_kg_ha": 0.912,
+      "mean_shap_kg_ha": -0.064,
+      "min_shap_kg_ha": -5.822,
+      "max_shap_kg_ha": 1.912,
+      "relative_importance_pct": 0.47,
+      "positive_impact_frequency_pct": 79.1
+    },
+    {
+      "feature": "rainfall_max_1day_annual_mm",
+      "display_name": "1-Day Max Rainfall (mm)",
+      "category": "Meteorological / Rainfall",
+      "mean_abs_shap_kg_ha": 0.825,
+      "mean_shap_kg_ha": 0.094,
+      "min_shap_kg_ha": -0.953,
+      "max_shap_kg_ha": 22.011,
+      "relative_importance_pct": 0.43,
+      "positive_impact_frequency_pct": 10.2
+    },
+    {
+      "feature": "heavy_rain_days_monsoon",
+      "display_name": "Monsoon Heavy Rain Days",
+      "category": "Meteorological / Rainfall",
+      "mean_abs_shap_kg_ha": 0.799,
+      "mean_shap_kg_ha": -0.095,
+      "min_shap_kg_ha": -6.96,
+      "max_shap_kg_ha": 1.375,
+      "relative_importance_pct": 0.41,
+      "positive_impact_frequency_pct": 78.6
+    },
+    {
+      "feature": "rainy_days_annual",
+      "display_name": "Annual Rainy Days",
+      "category": "Meteorological / Rainfall",
+      "mean_abs_shap_kg_ha": 0.798,
+      "mean_shap_kg_ha": -0.057,
+      "min_shap_kg_ha": -4.87,
+      "max_shap_kg_ha": 3.506,
+      "relative_importance_pct": 0.41,
+      "positive_impact_frequency_pct": 49.7
+    },
+    {
+      "feature": "district_Amravati",
+      "display_name": "District: Amravati",
+      "category": "Geographic District Baseline",
+      "mean_abs_shap_kg_ha": 0.558,
+      "mean_shap_kg_ha": 0.101,
+      "min_shap_kg_ha": -8.694,
+      "max_shap_kg_ha": 3.738,
+      "relative_importance_pct": 0.29,
+      "positive_impact_frequency_pct": 86.1
+    },
+    {
+      "feature": "heavy_rain_days_annual",
+      "display_name": "Heavy Rain Days (Annual)",
+      "category": "Meteorological / Rainfall",
+      "mean_abs_shap_kg_ha": 0.526,
+      "mean_shap_kg_ha": -0.051,
+      "min_shap_kg_ha": -0.577,
+      "max_shap_kg_ha": 33.994,
+      "relative_importance_pct": 0.27,
+      "positive_impact_frequency_pct": 1.1
+    },
+    {
+      "feature": "tmin_monsoon_mean_c",
+      "display_name": "Monsoon Mean Min Temperature (\u00b0C)",
+      "category": "Temperature & Extremes",
+      "mean_abs_shap_kg_ha": 0.471,
+      "mean_shap_kg_ha": 0.159,
+      "min_shap_kg_ha": -3.584,
+      "max_shap_kg_ha": 5.836,
+      "relative_importance_pct": 0.24,
+      "positive_impact_frequency_pct": 43.3
+    },
+    {
+      "feature": "rainfall_max_1day_kharif_mm",
+      "display_name": "Kharif 1-Day Max Rainfall (mm)",
+      "category": "Meteorological / Rainfall",
+      "mean_abs_shap_kg_ha": 0.439,
+      "mean_shap_kg_ha": 0.094,
+      "min_shap_kg_ha": -1.407,
+      "max_shap_kg_ha": 6.331,
+      "relative_importance_pct": 0.23,
+      "positive_impact_frequency_pct": 63.6
+    },
+    {
+      "feature": "district_Buldhana",
+      "display_name": "District: Buldhana",
+      "category": "Geographic District Baseline",
+      "mean_abs_shap_kg_ha": 0.425,
+      "mean_shap_kg_ha": 0.059,
+      "min_shap_kg_ha": -0.233,
+      "max_shap_kg_ha": 2.292,
+      "relative_importance_pct": 0.22,
+      "positive_impact_frequency_pct": 14.4
+    },
+    {
+      "feature": "max_5day_rain_annual_mm",
+      "display_name": "5-Day Max Rainfall (mm)",
+      "category": "Meteorological / Rainfall",
+      "mean_abs_shap_kg_ha": 0.407,
+      "mean_shap_kg_ha": -0.08,
+      "min_shap_kg_ha": -4.579,
+      "max_shap_kg_ha": 5.929,
+      "relative_importance_pct": 0.21,
+      "positive_impact_frequency_pct": 66.3
+    },
+    {
+      "feature": "max_5day_rain_kharif_mm",
+      "display_name": "Kharif 5-Day Max Rainfall (mm)",
+      "category": "Meteorological / Rainfall",
+      "mean_abs_shap_kg_ha": 0.337,
+      "mean_shap_kg_ha": 0.026,
+      "min_shap_kg_ha": -3.141,
+      "max_shap_kg_ha": 2.26,
+      "relative_importance_pct": 0.17,
+      "positive_impact_frequency_pct": 65.2
+    },
+    {
+      "feature": "district_Wardha",
+      "display_name": "District: Wardha",
+      "category": "Geographic District Baseline",
+      "mean_abs_shap_kg_ha": 0.123,
+      "mean_shap_kg_ha": 0.049,
+      "min_shap_kg_ha": -0.116,
+      "max_shap_kg_ha": 2.545,
+      "relative_importance_pct": 0.06,
+      "positive_impact_frequency_pct": 14.4
+    },
+    {
+      "feature": "heavy_rain_days_kharif",
+      "display_name": "Kharif Heavy Rain Days",
+      "category": "Meteorological / Rainfall",
+      "mean_abs_shap_kg_ha": 0.042,
+      "mean_shap_kg_ha": -0.003,
+      "min_shap_kg_ha": -1.605,
+      "max_shap_kg_ha": 0.535,
+      "relative_importance_pct": 0.02,
+      "positive_impact_frequency_pct": 77.5
+    },
+    {
+      "feature": "district_Akola",
+      "display_name": "District: Akola",
+      "category": "Geographic District Baseline",
+      "mean_abs_shap_kg_ha": 0.0,
+      "mean_shap_kg_ha": 0.0,
+      "min_shap_kg_ha": 0.0,
+      "max_shap_kg_ha": 0.0,
+      "relative_importance_pct": 0.0,
+      "positive_impact_frequency_pct": 0.0
+    },
+    {
+      "feature": "district_Nagpur",
+      "display_name": "District: Nagpur",
+      "category": "Geographic District Baseline",
+      "mean_abs_shap_kg_ha": 0.0,
+      "mean_shap_kg_ha": 0.0,
+      "min_shap_kg_ha": 0.0,
+      "max_shap_kg_ha": 0.0,
+      "relative_importance_pct": 0.0,
+      "positive_impact_frequency_pct": 0.0
+    },
+    {
+      "feature": "district_Washim",
+      "display_name": "District: Washim",
+      "category": "Geographic District Baseline",
+      "mean_abs_shap_kg_ha": 0.0,
+      "mean_shap_kg_ha": 0.0,
+      "min_shap_kg_ha": 0.0,
+      "max_shap_kg_ha": 0.0,
+      "relative_importance_pct": 0.0,
+      "positive_impact_frequency_pct": 0.0
+    },
+    {
+      "feature": "district_Yavatmal",
+      "display_name": "District: Yavatmal",
+      "category": "Geographic District Baseline",
+      "mean_abs_shap_kg_ha": 0.0,
+      "mean_shap_kg_ha": 0.0,
+      "min_shap_kg_ha": 0.0,
+      "max_shap_kg_ha": 0.0,
+      "relative_importance_pct": 0.0,
+      "positive_impact_frequency_pct": 0.0
+    }
+  ],
+  "top_10_features": [
+    {
+      "feature": "rolling_3yr_yield_mean_kg_ha",
+      "display_name": "3-Year Rolling Average Cotton Yield (kg/ha)",
+      "category": "Historical Yield Trend",
+      "mean_abs_shap_kg_ha": 81.321,
+      "mean_shap_kg_ha": -3.272,
+      "min_shap_kg_ha": -130.049,
+      "max_shap_kg_ha": 214.845,
+      "relative_importance_pct": 42.15,
+      "positive_impact_frequency_pct": 41.2
+    },
+    {
+      "feature": "tmin_min_c",
+      "display_name": "Minimum Season Temperature (\u00b0C)",
+      "category": "Temperature & Extremes",
+      "mean_abs_shap_kg_ha": 19.829,
+      "mean_shap_kg_ha": 0.442,
+      "min_shap_kg_ha": -37.211,
+      "max_shap_kg_ha": 66.785,
+      "relative_importance_pct": 10.28,
+      "positive_impact_frequency_pct": 37.4
+    },
+    {
+      "feature": "tmax_hot_days_ge35_kharif",
+      "display_name": "Hot Days (\u226535\u00b0C) in Kharif",
+      "category": "Temperature & Extremes",
+      "mean_abs_shap_kg_ha": 11.126,
+      "mean_shap_kg_ha": -0.583,
+      "min_shap_kg_ha": -26.136,
+      "max_shap_kg_ha": 29.349,
+      "relative_importance_pct": 5.77,
+      "positive_impact_frequency_pct": 47.1
+    },
+    {
+      "feature": "rainy_days_monsoon",
+      "display_name": "Monsoon Rainy Days",
+      "category": "Meteorological / Rainfall",
+      "mean_abs_shap_kg_ha": 6.961,
+      "mean_shap_kg_ha": 0.905,
+      "min_shap_kg_ha": -11.923,
+      "max_shap_kg_ha": 10.359,
+      "relative_importance_pct": 3.61,
+      "positive_impact_frequency_pct": 59.4
+    },
+    {
+      "feature": "cotton_area_000ha",
+      "display_name": "Cotton Sown Area (000 ha)",
+      "category": "Agricultural Sown Area",
+      "mean_abs_shap_kg_ha": 5.384,
+      "mean_shap_kg_ha": -0.021,
+      "min_shap_kg_ha": -18.269,
+      "max_shap_kg_ha": 16.358,
+      "relative_importance_pct": 2.79,
+      "positive_impact_frequency_pct": 42.2
+    },
+    {
+      "feature": "rainfall_monsoon_mm",
+      "display_name": "Monsoon Rainfall (mm)",
+      "category": "Meteorological / Rainfall",
+      "mean_abs_shap_kg_ha": 5.363,
+      "mean_shap_kg_ha": -0.6,
+      "min_shap_kg_ha": -25.162,
+      "max_shap_kg_ha": 12.259,
+      "relative_importance_pct": 2.78,
+      "positive_impact_frequency_pct": 63.1
+    },
+    {
+      "feature": "tmax_annual_mean_c",
+      "display_name": "Annual Mean Max Temperature (\u00b0C)",
+      "category": "Temperature & Extremes",
+      "mean_abs_shap_kg_ha": 4.994,
+      "mean_shap_kg_ha": 2.296,
+      "min_shap_kg_ha": -6.977,
+      "max_shap_kg_ha": 38.375,
+      "relative_importance_pct": 2.59,
+      "positive_impact_frequency_pct": 48.1
+    },
+    {
+      "feature": "tmax_kharif_mean_c",
+      "display_name": "Average Kharif Maximum Temperature (\u00b0C)",
+      "category": "Temperature & Extremes",
+      "mean_abs_shap_kg_ha": 4.95,
+      "mean_shap_kg_ha": -1.097,
+      "min_shap_kg_ha": -10.081,
+      "max_shap_kg_ha": 21.582,
+      "relative_importance_pct": 2.57,
+      "positive_impact_frequency_pct": 38.0
+    },
+    {
+      "feature": "max_dry_spell_monsoon_days",
+      "display_name": "Maximum Monsoon Dry Spell (Days)",
+      "category": "Meteorological / Rainfall",
+      "mean_abs_shap_kg_ha": 4.896,
+      "mean_shap_kg_ha": 0.043,
+      "min_shap_kg_ha": -4.853,
+      "max_shap_kg_ha": 127.287,
+      "relative_importance_pct": 2.54,
+      "positive_impact_frequency_pct": 10.7
+    },
+    {
+      "feature": "max_dry_spell_annual_days",
+      "display_name": "Maximum Annual Dry Spell (Days)",
+      "category": "Meteorological / Rainfall",
+      "mean_abs_shap_kg_ha": 4.357,
+      "mean_shap_kg_ha": -0.11,
+      "min_shap_kg_ha": -10.846,
+      "max_shap_kg_ha": 25.974,
+      "relative_importance_pct": 2.26,
+      "positive_impact_frequency_pct": 48.1
+    }
+  ]
+}

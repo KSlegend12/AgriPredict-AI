@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 import logging
 
 import pandas as pd
@@ -21,9 +22,12 @@ logger = logging.getLogger("agripredict.future_forecast")
 _HERE = Path(__file__).resolve().parent
 _REPO_ROOT = _HERE.parents[1]
 
-RESULTS_2025_DIR = _REPO_ROOT / "backend" / "ml" / "evaluation" / "experimental_2025_train_to_2024"
-DISTRICT_RESULTS_2025_PATH = RESULTS_2025_DIR / "2025_out_of_sample_district_results.csv"
-METRICS_2025_PATH = RESULTS_2025_DIR / "2025_out_of_sample_model_comparison.csv"
+EXPERIMENT_2025_DIR = (
+    _REPO_ROOT / "backend" / "ml" / "experiments" / "experimental_2025_six_district_synthetic"
+)
+DISTRICT_RESULTS_2025_PATH = EXPERIMENT_2025_DIR / "2025_six_district_predictions.csv"
+METRICS_2025_PATH = EXPERIMENT_2025_DIR / "2025_six_district_metrics.json"
+SIX_DISTRICTS_2025 = ["Akola", "Amravati", "Buldhana", "Nagpur", "Wardha", "Washim"]
 PREDICTIONS_2026_PATH = _REPO_ROOT / "data" / "cotton_2026_experimental_predictions.csv"
 
 
@@ -87,264 +91,177 @@ def future_forecast_all():
 @router.get("/2025/{district}")
 def experimental_2025_forecast(district: str):
     """
-    Return the verified 2025 experimental RandomForest
-    out-of-sample prediction and actual benchmark.
+    Return the locked 2025 experimental HistGradientBoosting six-district
+    end-of-season hindcast prediction and provisional Third Advance Estimate benchmark.
 
     IMPORTANT:
-    - This endpoint does NOT retrain the production model.
-    - It does NOT modify the production GradientBoosting model.
-    - It only serves the verified 2025 experimental results.
-    - Training: 1997-2024
-    - Test: 2025
-    - Model: RandomForest
-    - 2025 weather is observed/end-of-season weather.
+    - This endpoint does NOT retrain or alter the production GradientBoosting model.
+    - It reads strictly from the verified artifacts in
+      backend/ml/experiments/experimental_2025_six_district_synthetic/.
+    - Supported scope: 6 districts only (Akola, Amravati, Buldhana, Nagpur, Wardha, Washim).
+    - Yavatmal is strictly excluded.
+    - Training: 1997-2024 (166 real + 858 provenance-filtered synthetic rows, w=0.10)
+    - Test: 2025 (end-of-season hindcast using observed 2025 weather)
     """
 
     try:
-        # -------------------------------------------------
-        # Experimental 2025 district results
-        # -------------------------------------------------
-
-        district_results_path = DISTRICT_RESULTS_2025_PATH
-
-        if not district_results_path.exists():
+        if not DISTRICT_RESULTS_2025_PATH.exists():
             raise HTTPException(
                 status_code=404,
-                detail="2025 experimental district results are not available.",
+                detail="2025 six-district experimental district predictions are not available.",
             )
 
-        # -------------------------------------------------
-        # Overall model comparison metrics
-        # -------------------------------------------------
-
-        metrics_path = METRICS_2025_PATH
-
-        if not metrics_path.exists():
+        if not METRICS_2025_PATH.exists():
             raise HTTPException(
                 status_code=404,
-                detail="2025 experimental model comparison metrics are not available.",
+                detail="2025 six-district experimental metrics file is not available.",
             )
 
-        # -------------------------------------------------
-        # Load files
-        # -------------------------------------------------
+        matched_district = next(
+            (d for d in SIX_DISTRICTS_2025 if d.lower() == district.strip().lower()),
+            None,
+        )
+        if matched_district is None:
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    f"Unsupported district for 2025 evaluation: {district}. "
+                    f"Supported districts: {', '.join(SIX_DISTRICTS_2025)}."
+                ),
+            )
 
-        df = pd.read_csv(district_results_path)
-        metrics_df = pd.read_csv(metrics_path)
-
-        # -------------------------------------------------
-        # Validate district result columns
-        # -------------------------------------------------
+        df = pd.read_csv(DISTRICT_RESULTS_2025_PATH)
+        metrics_payload = json.loads(METRICS_2025_PATH.read_text(encoding="utf-8"))
 
         required_columns = [
-            "model",
             "district",
-            "actual_2025_kg_ha",
-            "predicted_2025_kg_ha",
-            "error_kg_ha",
-            "abs_error_kg_ha",
-            "pct_error",
+            "year",
+            "benchmark_label",
+            "evaluation_type",
+            "model_name",
+            "strategy",
+            "synthetic_weight",
+            "actual_third_advance_kg_ha",
+            "predicted_yield_kg_ha",
+            "signed_error_kg_ha",
+            "absolute_error_kg_ha",
+            "percentage_error_pct",
         ]
-
-        missing_columns = [
-            column
-            for column in required_columns
-            if column not in df.columns
-        ]
-
+        missing_columns = [c for c in required_columns if c not in df.columns]
         if missing_columns:
             raise HTTPException(
                 status_code=500,
                 detail={
-                    "message": (
-                        "2025 experimental district results "
-                        "file has missing columns."
-                    ),
+                    "message": "2025 six-district predictions CSV has missing columns.",
                     "missing_columns": missing_columns,
                 },
             )
 
-        # -------------------------------------------------
-        # Validate metrics columns
-        # -------------------------------------------------
-
-        metrics_required_columns = [
-            "model",
-            "train_start_year",
-            "train_end_year",
-            "test_year",
-            "MAE_kg_ha",
-            "RMSE_kg_ha",
-            "R2",
-            "MAPE_percent",
-            "MAPE_derived_score",
-        ]
-
-        missing_metric_columns = [
-            column
-            for column in metrics_required_columns
-            if column not in metrics_df.columns
-        ]
-
-        if missing_metric_columns:
+        df_six = df[df["district"].isin(SIX_DISTRICTS_2025)].copy()
+        if len(df_six) != len(SIX_DISTRICTS_2025) or "Yavatmal" in set(df["district"].astype(str)):
             raise HTTPException(
                 status_code=500,
-                detail={
-                    "message": (
-                        "2025 model comparison file "
-                        "has missing columns."
-                    ),
-                    "missing_columns": missing_metric_columns,
-                },
+                detail="2025 experimental CSV failed six-district scope validation.",
             )
 
-        # -------------------------------------------------
-        # Use only the verified RandomForest experiment
-        # -------------------------------------------------
-
-        rf_df = df[
-            df["model"].astype(str).str.lower()
-            == "randomforest"
+        district_rows = df_six[
+            df_six["district"].astype(str).str.lower() == matched_district.lower()
         ].copy()
-
-        if rf_df.empty:
-            raise HTTPException(
-                status_code=500,
-                detail=(
-                    "RandomForest results were not found "
-                    "in the 2025 experimental district file."
-                ),
-            )
-
-        rf_metrics = metrics_df[
-            metrics_df["model"].astype(str).str.lower()
-            == "randomforest"
-        ].copy()
-
-        if rf_metrics.empty:
-            raise HTTPException(
-                status_code=500,
-                detail=(
-                    "RandomForest metrics were not found "
-                    "in the 2025 model comparison file."
-                ),
-            )
-
-        # -------------------------------------------------
-        # Find requested district
-        # -------------------------------------------------
-
-        district_rows = rf_df[
-            rf_df["district"].astype(str).str.lower()
-            == district.lower()
-        ].copy()
-
         if district_rows.empty:
             raise HTTPException(
                 status_code=400,
                 detail=f"Unknown district: {district}",
             )
 
-        # -------------------------------------------------
-        # Get district result
-        # -------------------------------------------------
-
         row = district_rows.iloc[0]
-        metrics = rf_metrics.iloc[0]
+        locked_cfg = metrics_payload.get("locked_config", {})
+        overall = metrics_payload.get("overall_metrics_six_district", {})
+        overall_mae = float(overall["mae"])
+        overall_rmse = float(overall["rmse"])
+        overall_r2 = float(overall["r2"])
+        overall_mape = float(overall["mape"])
+        overall_mape_score = 100.0 - overall_mape
 
-        actual = float(row["actual_2025_kg_ha"])
-        predicted = float(row["predicted_2025_kg_ha"])
-        error = float(row["error_kg_ha"])
-        abs_error = float(row["abs_error_kg_ha"])
-        pct_error = float(row["pct_error"])
+        actual = float(row["actual_third_advance_kg_ha"])
+        predicted = float(row["predicted_yield_kg_ha"])
+        signed_error = float(row["signed_error_kg_ha"])
+        abs_error = float(row["absolute_error_kg_ha"])
+        pct_error = float(row["percentage_error_pct"])
 
-        # -------------------------------------------------
-        # Build response
-        # -------------------------------------------------
+        model_name = str(locked_cfg.get("model_name", row["model_name"]))
+        benchmark_label = str(
+            metrics_payload.get(
+                "benchmark_classification",
+                "2025-26 Third Advance Estimate (provisional; not final audited actuals)",
+            )
+        )
+        evaluation_type = str(
+            metrics_payload.get(
+                "evaluation_type",
+                "End-of-season hindcast using observed 2025 weather",
+            )
+        )
+
+        district_results = [
+            {
+                "district": str(r["district"]),
+                "actual_yield_kg_ha": float(r["actual_third_advance_kg_ha"]),
+                "predicted_yield_kg_ha": float(r["predicted_yield_kg_ha"]),
+                "signed_error_kg_ha": float(r["signed_error_kg_ha"]),
+                "abs_error_kg_ha": float(r["absolute_error_kg_ha"]),
+                "pct_error": float(r["percentage_error_pct"]),
+            }
+            for _, r in df_six.sort_values("district").iterrows()
+        ]
 
         return {
             "target_year": 2025,
             "district": str(row["district"]),
-
-            "prediction_type": (
-                "experimental_out_of_sample_hindcast"
-            ),
-
+            "supported_districts": list(SIX_DISTRICTS_2025),
+            "prediction_type": "experimental_end_of_season_hindcast",
+            "evaluation_type": evaluation_type,
             "actual_target_available": True,
-
             "model": {
-                "name": "RandomForest",
+                "name": model_name,
                 "training_period": "1997-2024",
                 "test_year": 2025,
+                "strategy": str(locked_cfg.get("strategy", row["strategy"])),
+                "synthetic_weight": float(locked_cfg.get("synthetic_weight", row["synthetic_weight"])),
+                "training_rows_real": int(locked_cfg.get("final_training_rows_real", 0)),
+                "training_rows_synthetic": int(locked_cfg.get("final_training_rows_synth", 0)),
+                "training_rows_total": int(locked_cfg.get("final_training_rows_total", 0)),
             },
-
             "prediction": {
-                "predicted_yield_kg_ha": round(
-                    predicted,
-                    2,
-                ),
+                "predicted_yield_kg_ha": round(predicted, 2),
             },
-
             "actual": {
-                "yield_kg_ha": round(
-                    actual,
-                    2,
-                ),
-                "source": (
-                    "2025-26 Third Advance Estimate"
-                ),
+                "yield_kg_ha": round(actual, 2),
+                "source": benchmark_label,
+                "is_provisional": True,
             },
-
             "error": {
-                "error_kg_ha": round(
-                    error,
-                    2,
-                ),
-                "abs_error_kg_ha": round(
-                    abs_error,
-                    2,
-                ),
-                "pct_error": round(
-                    pct_error,
-                    2,
-                ),
+                "error_kg_ha": round(signed_error, 2),
+                "abs_error_kg_ha": round(abs_error, 2),
+                "pct_error": round(pct_error, 2),
             },
-
             "overall_metrics": {
-                "MAE_kg_ha": round(
-                    float(metrics["MAE_kg_ha"]),
-                    2,
-                ),
-                "RMSE_kg_ha": round(
-                    float(metrics["RMSE_kg_ha"]),
-                    2,
-                ),
-                "R2": round(
-                    float(metrics["R2"]),
-                    4,
-                ),
-                "MAPE_percent": round(
-                    float(metrics["MAPE_percent"]),
-                    2,
-                ),
-                "MAPE_derived_score": round(
-                    float(metrics["MAPE_derived_score"]),
-                    2,
-                ),
+                "MAE_kg_ha": overall_mae,
+                "RMSE_kg_ha": overall_rmse,
+                "R2": overall_r2,
+                "MAPE_percent": overall_mape,
+                "MAPE_derived_score": round(overall_mape_score, 4),
             },
-
+            "district_results": district_results,
             "source": (
-                "backend/ml/evaluation/"
-                "experimental_2025_train_to_2024/"
-                "2025_out_of_sample_district_results.csv"
+                "backend/ml/experiments/experimental_2025_six_district_synthetic/"
+                "2025_six_district_metrics.json"
             ),
-
             "note": (
-                "This is an experimental end-of-season "
-                "hindcast using observed 2025 weather. "
-                "It is not the production model output. "
-                "The production GradientBoosting model "
-                "remains unchanged."
+                "Experimental end-of-season hindcast using observed 2025 weather and "
+                "HistGradientBoosting (166 real + 858 provenance-filtered synthetic rows, w=0.10), "
+                "evaluated against provisional 2025-26 Third Advance Estimates. "
+                "Negative R2 (-0.0857) indicates it is not uniformly better than a simple mean baseline. "
+                "Production GradientBoosting and the 2024 holdout evaluation remain unchanged."
             ),
         }
 
@@ -389,6 +306,20 @@ def experimental_2026_forecast(district: str):
                 detail="2026 experimental scenario predictions are not available.",
             )
 
+        # Enforce strict six-district scope (reject Yavatmal and any unapproved district)
+        matched_district = next(
+            (d for d in DISTRICTS if d.lower() == district.strip().lower()),
+            None,
+        )
+        if matched_district is None:
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    f"Unsupported district for 2026 forecast: {district}. "
+                    f"Supported districts: {', '.join(DISTRICTS)}."
+                ),
+            )
+
         # -------------------------------------------------
         # Load predictions
         # -------------------------------------------------
@@ -424,12 +355,14 @@ def experimental_2026_forecast(district: str):
             )
 
         # -------------------------------------------------
-        # Find requested district
+        # Filter strictly to six approved districts and find requested district
         # -------------------------------------------------
 
-        district_rows = df[
-            df["district"].astype(str).str.lower()
-            == district.lower()
+        df_six = df[df["district"].astype(str).isin(DISTRICTS)].copy()
+
+        district_rows = df_six[
+            df_six["district"].astype(str).str.lower()
+            == matched_district.lower()
         ].copy()
 
         if district_rows.empty:

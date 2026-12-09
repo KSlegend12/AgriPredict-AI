@@ -253,4 +253,48 @@ test.describe('AgriPredict-AI End-to-End Application Verification', () => {
     await expect(districtSelect.locator('option[value="Yavatmal"]')).not.toBeAttached();
   });
 
+  test('14. 2025 experimental hindcast displays locked HistGradientBoosting six-district values on Cotton & Dashboard pages', async ({ page }) => {
+    const approvedDistricts = ['Akola', 'Amravati', 'Buldhana', 'Nagpur', 'Wardha', 'Washim'];
+
+    // Verify CottonYieldPage 2025 evaluation section
+    await page.goto('/cotton');
+    const cotton2025 = page.locator('section[aria-label="2025 Experimental Evaluation"]');
+    await expect(cotton2025).toBeVisible({ timeout: 15000 });
+    await expect(cotton2025).toContainText('HistGradientBoosting');
+    await expect(cotton2025).toContainText(/1997[-–]2024/);
+    await expect(cotton2025).toContainText('36.99 kg/ha');
+    await expect(cotton2025).toContainText('44.03 kg/ha');
+    await expect(cotton2025).toContainText('-0.0857');
+    await expect(cotton2025).toContainText('8.01%');
+    await expect(cotton2025).toContainText('Third Advance Estimate');
+    await expect(cotton2025).toContainText(/end-of-season hindcast/i);
+    await expect(cotton2025).toContainText('470.48');
+    await expect(cotton2025).toContainText('422.08');
+    for (const d of approvedDistricts) {
+      await expect(cotton2025).toContainText(d);
+    }
+    await expect(cotton2025).not.toContainText('Yavatmal');
+
+    // Switch district pill to Nagpur and verify selected-district prediction updates
+    await cotton2025.getByRole('button', { name: 'Nagpur', exact: true }).click();
+    await expect(cotton2025).toContainText('495.46 kg/ha');
+    await expect(cotton2025).toContainText('422.08 kg/ha');
+    await expect(cotton2025).toContainText('-73.38 kg/ha');
+
+    // Verify Dashboard 2025 experimental section
+    await page.goto('/dashboard');
+    await expect(page.locator('text=2025 Out-of-Sample Hindcast')).toBeVisible({ timeout: 15000 });
+    const dashBody = page.locator('main');
+    await expect(dashBody).toContainText('HistGradientBoosting');
+    await expect(dashBody).toContainText(/1997[-–]2024/);
+    await expect(dashBody).toContainText('36.99 kg/ha');
+    await expect(dashBody).toContainText('44.03 kg/ha');
+    await expect(dashBody).toContainText('-0.0857');
+    await expect(dashBody).toContainText('8.01%');
+    await expect(dashBody).toContainText('Third Advance Estimate');
+    await expect(dashBody).toContainText(/end-of-season hindcast/i);
+    await expect(dashBody).toContainText('534.17');
+    await expect(dashBody).not.toContainText('Yavatmal');
+  });
+
 });
